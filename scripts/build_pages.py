@@ -152,6 +152,7 @@ section{padding:64px 0}h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.04em
 .olinks b{display:block;font-size:17px}.olinks span{font-size:13.5px;color:var(--muted)}
 .home{text-align:center;margin-top:24px}.home a{color:var(--accent);font-weight:700}
 footer{background:var(--night);color:#8E887B;font-size:14px;padding:30px 0;text-align:center}
+.faq .qa{display:grid;gap:10px;margin-top:18px}.faq details{border:1px solid rgba(200,169,106,.3);border-radius:14px;padding:14px 18px;background:rgba(255,255,255,.03)}.faq summary{cursor:pointer;font-weight:700;font-size:17px;line-height:1.45}.faq details p{margin:10px 0 0;line-height:1.75;color:inherit;opacity:.88}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(13,13,11,.9);border-top:1px solid rgba(200,169,106,.25);padding:10px 16px;display:flex;gap:10px;justify-content:center}
 .dock a{flex:1;max-width:280px;min-height:50px;font-size:16px}
 .work{margin:0 18px 12px;display:grid;gap:6px;font-size:14px;line-height:1.55}
@@ -212,6 +213,79 @@ def price_block(slug):
             f'<ul class="plist">{rows}</ul><p class="pnote">현장 상황, 작업 범위, 자재·제품에 따라 금액은 달라질 수 있습니다. '
             f'<a href="../#price">전체 가격표 보기 →</a></p></div></section>')
 
+def josa(word, a="은", b="는"):
+    """받침이 있으면 a, 없으면 b"""
+    base = re.sub(r"[^가-힣]", "", word)
+    if not base:
+        return b
+    return a if (ord(base[-1]) - 0xAC00) % 28 else b
+
+def won(txt):
+    """'35~45만원' → (350000, 450000), '15만원부터' → (150000, None)"""
+    m = re.match(r"(\d+)(?:~(\d+))?만원", txt)
+    if not m:
+        return None, None
+    return int(m.group(1)) * 10000, (int(m.group(2)) * 10000 if m.group(2) else None)
+
+def price_sentence(k):
+    """'타일 보수는 20만원부터이며 1장 추가마다 8만원입니다' 같은 한 문장"""
+    name, price, note = P[k]
+    if "추가마다" in note:
+        return f"{name}{josa(name)} {price}{'이며' if price.endswith('터') else '이고'} {note}입니다"
+    if "평 기준" in note:
+        kinds = note.split(" · ")[0] if " · " in note else ""
+        return f"{name}{f'({kinds})' if kinds else ''}{josa(kinds or name)} 1평 기준 {price}입니다"
+    if note:
+        return f"{name}({note}){josa(note)} {price}입니다"
+    return f"{name}{josa(name)} {price}입니다"
+
+CORE_TXT = "경기 광주·성남·하남·용인·수원과 서울 송파·강동"
+ASK_TXT = "전체 사진 1장과 문제 부위 사진 1장, 원하는 작업과 지역을 010-5931-7025로 문자로 보내 주세요. 사진을 보고 금액을 먼저 안내해 드리며, 사진 상담과 견적은 무료입니다. 작업 중에는 전화를 바로 받기 어려워 문자가 가장 빠릅니다."
+
+def cat_faq(cat):
+    """분야 페이지의 질문-답변 (답을 첫 문장에 바로). 가격은 사장님이 주신 P 값만 쓴다."""
+    keys = CAT_PRICES.get(cat["slug"], [])
+    n = cat["name"]
+    qa = []
+    if keys:
+        qa.append((f"{n} 비용은 얼마인가요?",
+                   "자주 맡기시는 작업 기준으로 " + ", ".join(price_sentence(k).removesuffix("입니다") for k in keys)
+                   + "입니다. 현장 상황, 작업 범위, 자재·제품에 따라 달라질 수 있어 사진을 보고 금액을 먼저 안내해 드립니다. 사진 견적은 무료입니다."))
+        for k in keys:
+            qa.append((f"{P[k][0]} 비용은 얼마인가요?", price_sentence(k) + ". 정확한 금액은 현장 사진을 보고 먼저 안내해 드립니다."))
+    qa.append((f"{n}{josa(n)} 어떤 작업을 하나요?", f"{', '.join(cat['items'])} 작업을 합니다. 사진을 보고 작업 가능 여부와 금액을 먼저 안내해 드립니다."))
+    qa.append((f"{n} 견적은 어떻게 받나요?", ASK_TXT))
+    qa.append((f"어느 지역에서 {n}를 받을 수 있나요?" if not (ord(n[-1]) - 0xAC00) % 28 else f"어느 지역에서 {n}을 받을 수 있나요?",
+               f"{CORE_TXT}은 정기적으로 방문하는 지역입니다. 그 밖의 서울·경기·인천 지역도 일정과 작업 내용을 확인한 뒤 출장합니다."))
+    return qa
+
+def faq_block(qa, title):
+    items = "".join(f"<details{' open' if i == 0 else ''}><summary>{e(q)}</summary><p>{e(a)}</p></details>" for i, (q, a) in enumerate(qa))
+    return f'<section class="faq"><div class="wrap"><h2>{e(title)}</h2><p class="sub">자주 받는 질문에 바로 답했습니다.</p><div class="qa">{items}</div></div></section>'
+
+def faq_ld(qa):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+
+def service_ld(cat, url):
+    offers = []
+    for k in CAT_PRICES.get(cat["slug"], []):
+        lo, hi = won(P[k][1])
+        if lo is None:
+            continue
+        ps = {"@type": "PriceSpecification", "priceCurrency": "KRW", "minPrice": lo}
+        if hi:
+            ps["maxPrice"] = hi
+        offers.append({"@type": "Offer", "name": P[k][0], "description": price_sentence(k), "priceSpecification": ps})
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": cat["name"], "serviceType": cat["name"], "url": url,
+          "description": cat["desc"], "provider": {"@id": SITE + "/#business"},
+          "areaServed": [{"@type": "AdministrativeArea", "name": a["full"].split(" (")[0]} for a in CORE],
+          "hasOfferCatalog": {"@type": "OfferCatalog", "name": cat["name"] + " 작업", "itemListElement": [
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": i}} for i in cat["items"]]}}
+    if offers:
+        ld["offers"] = offers
+    return ld
+
 def th(src):
     """가벼운 미리보기(images/t/*.webp)가 있으면 그것을 쓴다."""
     m = re.match(r"images/([^/]+)\.jpg$", src or "")
@@ -240,7 +314,16 @@ def olist(items):
                   + (f'<span>{e(o["date"])}</span>' if re.match(r"\d{4}\.", o.get("date", "")) else "") + "</li>" for o in items)
     return f'<ul class="olist">{lis}</ul>'
 
-def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img=""):
+# 문자 버튼: 휴대폰에서는 보고 있던 페이지(작업·지역)를 적은 문의 문장을 미리 채우고,
+# PC에서는 전화·문자 앱이 없으니 홈의 문의 칸으로 보낸다 (아이폰 "&body=", 안드로이드 "?body=")
+SMS_JS = ("(function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),"
+          "mob=ios||/Android|Mobile/i.test(u),c=document.body.dataset.sms||'',"
+          "m='안녕하세요. 하우스랩건설 홈페이지에서 ['+c+'] 보고 무료 견적 문의드립니다.\\n\\n작업: \\n지역: \\n희망 일정: \\n\\n전체 사진과 문제 부위 사진 함께 보냅니다.';"
+          "document.querySelectorAll('a[href^=\"sms:\"],a[href^=\"tel:\"]').forEach(function(a){"
+          "if(!mob){if(a.href.indexOf('sms:')===0)a.href='../#contact';return}"
+          "if(a.href.indexOf('sms:')===0)a.href='sms:" + TEL_RAW + "'+(ios?'&':'?')+'body='+encodeURIComponent(m)})})();")
+
+def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img="", extra_ld=(), sms_ctx=""):
     # 경로 표시(홈 › 시공 분야 › 주방 수리)를 검색에도 알려 준다
     names = [re.sub(r"<[^>]+>", "", x).strip() for x in crumb.split("›")]
     hubs = {"시공 분야": SITE + "/#services", "출장 지역": SITE + "/#area", "시공 사례": SITE + "/#cases"}
@@ -264,8 +347,9 @@ def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img=""):
 <link rel="stylesheet" href="{FONT}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{FONT}"></noscript>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>
+{"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in extra_ld)}
 <style>{CSS}</style>
-</head><body>
+</head><body data-sms="{e(sms_ctx or h1.split('<br>')[0])}">
 <header><div class="wrap"><a class="logo" href="../">하우스랩건설</a><a class="call" href="tel:{TEL_RAW}">전화하기</a></div></header>
 <main>
 <div class="hero"><div class="wrap">
@@ -279,6 +363,7 @@ def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img=""):
 </main>
 <footer>하우스랩건설 · 집수리 및 종합 인테리어 · 경기 광주·성남·하남·용인·수원 및 서울·경기 출장 · {TEL}</footer>
 <div class="dock"><a class="btn ghost" href="sms:{TEL_RAW}">무료견적 문자하기</a><a class="btn gold" href="tel:{TEL_RAW}">전화하기</a></div>
+<script>{SMS_JS}</script>
 </body></html>
 """
 
@@ -299,17 +384,19 @@ def page(cat, cases, cats):
     url = f"{SITE}/service/{cat['slug']}.html"
     items = '<ul class="items">' + "".join(f"<li>{e(i)}</li>" for i in cat["items"]) + "</ul>"
     oth = other_posts(cat["other"])
+    qa = cat_faq(cat)
     body = f"""<section><div class="wrap">
 <h2>{e(cat['name'])} 실제 시공 사례</h2>
 <p class="sub">하우스랩건설이 직접 시공하고 블로그에 기록한 현장 {len(cases)}건입니다.</p>
 <div class="cases">{''.join(card(p) for p in cases) if cases else '<p class="sub">사진이 있는 사례를 정리하고 있습니다. 궁금한 작업은 사진과 함께 문자로 문의해 주세요.</p>'}</div>
 </div></section>
 {price_block(cat["slug"])}
+{faq_block(qa, cat["name"] + " 자주 묻는 질문")}
 {f'<section class="blog"><div class="wrap"><h2>{e(cat["name"])} 블로그 작업 기록</h2><p class="sub">하우스랩건설 작업 블로그에 올린 {e(cat["name"])} 현장입니다.</p>{olist(oth)}</div></section>' if oth else ''}
 {links_block(cur_cat=cat)}"""
     og = (cases[0].get("after") or cases[0]["images"][0]) if cases else ""
     return shell(title, desc, url, f"<a href=\"../#services\">시공 분야</a> › {e(cat['name'])}", f"{e(cat['name'])}<br><span>{e(cat['kw'])}</span>",
-                 f"{e(cat['desc'])}", items, body, og)
+                 f"{e(cat['desc'])}", items, body, og, extra_ld=(service_ld(cat, url), faq_ld(qa)), sms_ctx=cat["name"])
 
 def area_page(ar, cases, recent=()):
     oth = other_posts(ar["other"], 15)
@@ -333,7 +420,7 @@ def area_page(ar, cases, recent=()):
     josa = "은" if (ord(base) - 0xAC00) % 28 else "는"
     lead = f"{e(ar['full'])}{josa} 하우스랩건설이 {'일정과 작업 내용에 맞춰 출장하는' if ar.get('tier') == 'extra' else '정기적으로 방문하는'} 지역입니다. 전체 사진 1장과 문제 부위 사진 1장을 문자로 보내 주시면 무료로 견적을 안내해 드립니다."
     items = '<ul class="items">' + "".join(f'<li><a href="../service/{c["slug"]}.html">{e(c["name"])}</a></li>' for c in CATS) + "</ul>"
-    return shell(title, desc, url, f"<a href=\"../#area\">출장 지역</a> › {e(ar['name'])}", f"{e(ar['name'])} 집수리<br><span>하우스랩건설</span>", lead, items, body, og)
+    return shell(title, desc, url, f"<a href=\"../#area\">출장 지역</a> › {e(ar['name'])}", f"{e(ar['name'])} 집수리<br><span>하우스랩건설</span>", lead, items, body, og, sms_ctx=ar["name"] + " 집수리")
 
 def head_of(p):
     return (p.get("area", "") + " " + p["job"]).strip() if p.get("job") else p["title"]
@@ -387,7 +474,47 @@ def work_page(p, same):
 {f'<section><div class="wrap"><h2>다른 {e(cat["name"])} 사례</h2><p class="sub">하우스랩건설이 직접 시공한 비슷한 현장입니다.</p><div class="cases">{"".join(card(x) for x in more)}</div></div></section>' if more else ''}
 {links_block(cur_cat=cat)}"""
     lead = f"{e(region)} 현장에서 하우스랩건설이 직접 시공한 기록입니다. 비슷한 문제가 있으시면 전체 사진 1장과 문제 부위 사진 1장을 문자로 보내 주세요." if region else "하우스랩건설이 직접 시공한 기록입니다. 비슷한 문제가 있으시면 사진을 문자로 보내 주세요."
-    return shell(title, desc, url, f"<a href=\"../#cases\">시공 사례</a> › {e(head)}", e(head), lead, "", body, a or b)
+    d = re.match(r"(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})", p.get("date", ""))
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": head, "url": url, "inLanguage": "ko",
+           "description": desc, "image": [f"{SITE}/{x}" for x in (b, a) if x],
+           "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"},
+           "about": {"@type": "Service", "name": p.get("job") or cat["name"], "serviceType": cat["name"], "provider": {"@id": SITE + "/#business"}},
+           "isBasedOn": p["url"]}
+    if d:
+        art["datePublished"] = f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}"
+    if region:
+        art["contentLocation"] = {"@type": "Place", "name": region}
+    return shell(title, desc, url, f"<a href=\"../#cases\">시공 사례</a> › {e(head)}", e(head), lead, "", body, a or b, extra_ld=(art,), sms_ctx=head)
+
+def llms_txt(works):
+    """AI 검색이 업체 정보를 한 번에 읽는 요약 (https://llmstxt.org). 사실만: 가격은 P, 사례는 실제 블로그 글."""
+    L = ["# 하우스랩건설", "",
+         "> 하우스랩건설(하우스랩 집수리 및 종합 인테리어)은 " + CORE_TXT + "을 정기적으로 방문하고, 그 밖의 서울·경기·인천에도 출장하는 집수리 업체입니다. "
+         "싱크대·상판·수전 같은 주방 수리, 변기·세면대·타일 욕실 수리, 인덕션·식기세척기·건조기 가전 설치, 경첩·문짝 가구 수리, TV 철거·벽면 복원까지 필요한 부분만 고칩니다.", "",
+         "## 연락·견적",
+         f"- 전화·문자: {TEL}",
+         "- 견적 받는 법: " + ASK_TXT,
+         f"- 홈페이지: {SITE}/",
+         "- 작업 블로그(시공 기록): https://blog.naver.com/psb-7", "",
+         "## 시공 분야"]
+    L += [f"- [{c['name']}]({SITE}/service/{c['slug']}.html): {c['desc']}" for c in CATS]
+    L += ["", "## 참고 가격 (현장 상황, 작업 범위, 자재·제품에 따라 달라질 수 있음. 사진 견적 무료)"]
+    L += [f"- {price_sentence(k)}." for k in P]
+    L += ["", "## 출장 지역",
+          "- 정기 방문: " + ", ".join(f"[{a['full']}]({SITE}/area/{a['slug']}.html)" for a in CORE),
+          "- 일정 맞춰 출장: " + ", ".join(a["name"] for a in EXTRA), "",
+          "## 최근 시공 사례"]
+    def key(p):
+        m = re.match(r"(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})", p.get("date", ""))
+        return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
+    for p in sorted(works, key=key, reverse=True)[:15]:
+        w = p.get("work") or {}
+        line = f"- [{head_of(p)}]({SITE}/work/{p['id']}.html) ({p.get('date', '').strip(' .')})"
+        if w.get("steps"):
+            line += ": " + " → ".join(w["steps"])
+        L.append(line)
+    L += ["", "## 더 보기", f"- [사이트맵]({SITE}/sitemap.xml)", f"- [자주 묻는 질문]({SITE}/#faq)", ""]
+    return "\n".join(L)
 
 def main():
     posts = json.load(open("posts.json", encoding="utf-8"))["posts"]
@@ -431,7 +558,13 @@ def main():
         f"<title>하우스랩건설</title><link>{SITE}/</link><description>하우스랩 집수리 및 종합 인테리어. 서울·경기·인천 집수리, 사진 무료 견적.</description><language>ko</language><lastBuildDate>{now}</lastBuildDate>\n"
         + "".join(f"<item><title>{e(t)}</title><link>{u}</link><guid>{u}</guid><description>{e(d)}</description><pubDate>{now}</pubDate></item>\n" for t, u, d in items)
         + "</channel></rss>\n")
-    open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    # AI 검색(챗GPT·클로드·퍼플렉시티·제미나이·네이버·빙)이 사이트를 읽을 수 있게 명시적으로 허용
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
+            "Perplexity-User", "Google-Extended", "Googlebot", "Bingbot", "Yeti", "Applebot", "Applebot-Extended"]
+    open("robots.txt", "w", encoding="utf-8").write(
+        "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+        + f"Sitemap: {SITE}/sitemap.xml\n")
+    open("llms.txt", "w", encoding="utf-8").write(llms_txt(works))
 
 if __name__ == "__main__":
     main()
