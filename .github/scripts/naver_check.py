@@ -1,4 +1,4 @@
-"""네이버 통합검색·웹문서 탭에서 psb-7.com 노출 여부를 키워드별로 확인 (사이트에는 영향 없음)."""
+"""네이버 통합검색에서 psb-7.com 노출 여부를 키워드별로 확인 (사이트에는 영향 없음). 실행 2026-11-30"""
 import json, re, time, glob, html, urllib.parse, urllib.request, os
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -43,7 +43,7 @@ def check(page):
             ext.append(h)
     site = [i for i, h in enumerate(ext) if TARGET in h]
     blog = [i for i, h in enumerate(ext) if BLOG in h]
-    return {"site": bool(site) or TARGET in page, "site_rank": (site[0] + 1) if site else None,
+    return {"site": bool(site), "site_rank": (site[0] + 1) if site else None,
             "site_urls": [ext[i] for i in site][:5], "blog": bool(blog), "blog_rank": (blog[0] + 1) if blog else None,
             "captcha": ("captcha" in page.lower() and len(page) < 20000), "len": len(page)}
 
