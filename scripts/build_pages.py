@@ -1,7 +1,7 @@
 """posts.json을 읽어 시공 분야별 페이지(service/*.html), sitemap.xml, robots.txt를 만듭니다.
 네이버·구글 검색이 분야별 페이지와 실제 시공 사례를 읽을 수 있도록 글 내용을 HTML에 그대로 넣습니다.
 GitHub Actions에서 블로그 동기화 후 자동으로 실행됩니다."""
-import html, json, os, re, time
+import datetime, html, json, os, re, time
 
 SITE = "https://psb-7.com"
 TEL = "010-5931-7025"
@@ -323,7 +323,7 @@ SMS_JS = ("(function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)|
           "if(!mob){if(a.href.indexOf('sms:')===0)a.href='../#contact';return}"
           "if(a.href.indexOf('sms:')===0)a.href='sms:" + TEL_RAW + "'+(ios?'&':'?')+'body='+encodeURIComponent(m)})})();")
 
-def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img="", extra_ld=(), sms_ctx=""):
+def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img="", extra_ld=(), sms_ctx="", noindex=False):
     # 경로 표시(홈 › 시공 분야 › 주방 수리)를 검색에도 알려 준다
     names = [re.sub(r"<[^>]+>", "", x).strip() for x in crumb.split("›")]
     hubs = {"시공 분야": SITE + "/#services", "출장 지역": SITE + "/#area", "시공 사례": SITE + "/#cases"}
@@ -339,7 +339,7 @@ def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img="", extra_
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0D0D0B"><link rel="manifest" href="../site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="하우스랩건설"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{e(img)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{e(img)}">
@@ -420,7 +420,8 @@ def area_page(ar, cases, recent=()):
     josa = "은" if (ord(base) - 0xAC00) % 28 else "는"
     lead = f"{e(ar['full'])}{josa} 하우스랩건설이 {'일정과 작업 내용에 맞춰 출장하는' if ar.get('tier') == 'extra' else '정기적으로 방문하는'} 지역입니다. 전체 사진 1장과 문제 부위 사진 1장을 문자로 보내 주시면 무료로 견적을 안내해 드립니다."
     items = '<ul class="items">' + "".join(f'<li><a href="../service/{c["slug"]}.html">{e(c["name"])}</a></li>' for c in CATS) + "</ul>"
-    return shell(title, desc, url, f"<a href=\"../#area\">출장 지역</a> › {e(ar['name'])}", f"{e(ar['name'])} 집수리<br><span>하우스랩건설</span>", lead, items, body, og, sms_ctx=ar["name"] + " 집수리")
+    return shell(title, desc, url, f"<a href=\"../#area\">출장 지역</a> › {e(ar['name'])}", f"{e(ar['name'])} 집수리<br><span>하우스랩건설</span>", lead, items, body, og, sms_ctx=ar["name"] + " 집수리",
+                 noindex=ar.get("tier") == "extra")  # 추가 지역은 지역명만 다른 비슷한 페이지라 검색 제출에서 뺀다
 
 def head_of(p):
     return (p.get("area", "") + " " + p["job"]).strip() if p.get("job") else p["title"]
@@ -542,21 +543,30 @@ def main():
         if f.endswith(".html") and f not in keep:
             os.remove(os.path.join("work", f))
     print("work", len(works))
+    # 날짜는 매일 바뀌는 오늘 날짜 대신, 그 페이지에 실린 가장 최근 시공 글 날짜를 쓴다
     today = time.strftime("%Y-%m-%d")
-    urls = [(f"{SITE}/", today)] + [(f"{SITE}/service/{c['slug']}.html", today) for c in CATS] + [(f"{SITE}/area/{a['slug']}.html", today) for a in AREAS]
-    urls += [(f"{SITE}/work/{p['id']}.html", p.get("date", today).replace(".", "-")) for p in works]
+    def d(p): return p.get("date", "").replace(".", "-") or today
+    def newest(ps): return max((d(p) for p in ps), default=today)
+    home_d = newest(works)
+    svc = [(c, newest(by[c["slug"]] or jobs)) for c in CATS]
+    core = [(a, newest([p for p in jobs if re.search(a["match"], p.get("area", ""))] or jobs)) for a in CORE]
+    # 사이트맵: 추가 지역(검색 제외)은 넣지 않는다
+    urls = [(f"{SITE}/", home_d)] + [(f"{SITE}/service/{c['slug']}.html", dt) for c, dt in svc] + [(f"{SITE}/area/{a['slug']}.html", dt) for a, dt in core]
+    urls += [(f"{SITE}/work/{p['id']}.html", d(p)) for p in works]
     open("sitemap.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
-    from email.utils import formatdate
-    now = formatdate(usegmt=True)
-    items = [(f"{c['name']} {c['kw']} | 하우스랩건설", f"{SITE}/service/{c['slug']}.html", c["desc"]) for c in CATS]
-    items += [(f"{a['name']} 집수리 | 하우스랩건설", f"{SITE}/area/{a['slug']}.html", f"{a['full']} 집수리 출장. 싱크대 수리, 욕실 보수, 가전 설치, 가구·문 수리, 철거 및 원상복구. 사진 무료 견적.") for a in AREAS]
-    items = [(f"{head_of(p)} | 하우스랩건설", f"{SITE}/work/{p['id']}.html", (p.get("work") or {}).get("before") or p.get("quote") or p["title"]) for p in works] + items
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{dt}</lastmod></url>\n" for u, dt in urls) + "</urlset>\n")
+    # RSS: 블로그 글을 옮긴 작업기록은 빼고, 이 사이트에만 있는 홈·분야·정기 지역 페이지만 알린다
+    from email.utils import format_datetime
+    def rfc(dt): return format_datetime(datetime.datetime.strptime(dt, "%Y-%m-%d").replace(hour=9, tzinfo=datetime.timezone(datetime.timedelta(hours=9))))
+    items = [("하우스랩건설 | 집수리 및 종합 인테리어", f"{SITE}/", "경기 광주·성남·하남·용인·수원 및 서울·경기 집수리. 싱크대·욕실·가구·가전 설치·철거 복원. 사진 무료 견적.", home_d)]
+    items += [(f"{c['name']} {c['kw']} | 하우스랩건설", f"{SITE}/service/{c['slug']}.html", c["desc"], dt) for c, dt in svc]
+    items += [(f"{a['name']} 집수리 | 하우스랩건설", f"{SITE}/area/{a['slug']}.html", f"{a['full']} 집수리 출장. 싱크대 수리, 욕실 보수, 가전 설치, 가구·문 수리, 철거 및 원상복구. 사진 무료 견적.", dt) for a, dt in core]
+    items.sort(key=lambda x: x[3], reverse=True)
     open("rss.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'
-        f"<title>하우스랩건설</title><link>{SITE}/</link><description>하우스랩 집수리 및 종합 인테리어. 서울·경기·인천 집수리, 사진 무료 견적.</description><language>ko</language><lastBuildDate>{now}</lastBuildDate>\n"
-        + "".join(f"<item><title>{e(t)}</title><link>{u}</link><guid>{u}</guid><description>{e(d)}</description><pubDate>{now}</pubDate></item>\n" for t, u, d in items)
+        f"<title>하우스랩건설</title><link>{SITE}/</link><description>하우스랩 집수리 및 종합 인테리어. 서울·경기·인천 집수리, 사진 무료 견적.</description><language>ko</language><lastBuildDate>{rfc(home_d)}</lastBuildDate>\n"
+        + "".join(f"<item><title>{e(t)}</title><link>{u}</link><guid>{u}</guid><description>{e(ds)}</description><pubDate>{rfc(dt)}</pubDate></item>\n" for t, u, ds, dt in items)
         + "</channel></rss>\n")
     # AI 검색(챗GPT·클로드·퍼플렉시티·제미나이·네이버·빙)이 사이트를 읽을 수 있게 명시적으로 허용
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
