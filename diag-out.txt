@@ -1,0 +1,222 @@
+### DNS
+A psb-7.com: 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 
+A www: rnjstpgns041-sys.github.io. 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 
+AAAA psb-7.com: 
+AAAA www: rnjstpgns041-sys.github.io. 2606:50c0:8000::153 2606:50c0:8001::153 2606:50c0:8002::153 2606:50c0:8003::153 
+CNAME psb-7.com: 
+CNAME www: rnjstpgns041-sys.github.io. 
+CAA psb-7.com: 
+CAA www: rnjstpgns041-sys.github.io. 0 issue "digicert.com" 0 issue "letsencrypt.org" 0 issue "sectigo.com" 0 issuewild "digicert.com" 0 issuewild "letsencrypt.org" 0 issuewild "sectigo.com" 
+NS psb-7.com: ns.gabia.co.kr. ns1.gabia.co.kr. ns.gabia.net. 
+NS www: rnjstpgns041-sys.github.io. 
+### status
+200 0.282864s redir= type=text/html; charset=utf-8 size=184516 | https://psb-7.com/ | Mozilla/5.0 (compatible; Yeti/
+200 0.222267s redir= type=text/html; charset=utf-8 size=184516 | https://psb-7.com/ | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.937905s redir= type=text/html; charset=utf-8 size=184516 | https://psb-7.com/ | Mozilla/5.0 (Windows NT 10.0; 
+301 0.036107s redir=https://psb-7.com/ type=text/html size=162 | http://psb-7.com/ | Mozilla/5.0 (compatible; Yeti/
+301 0.205366s redir=https://psb-7.com/ type=text/html size=162 | http://psb-7.com/ | Mozilla/5.0 (iPhone; CPU iPhon
+301 0.578337s redir=https://psb-7.com/ type=text/html size=162 | http://psb-7.com/ | Mozilla/5.0 (Windows NT 10.0; 
+301 0.049527s redir=https://psb-7.com/ type=text/html size=162 | https://www.psb-7.com/ | Mozilla/5.0 (compatible; Yeti/
+301 0.027647s redir=https://psb-7.com/ type=text/html size=162 | https://www.psb-7.com/ | Mozilla/5.0 (iPhone; CPU iPhon
+301 0.027110s redir=https://psb-7.com/ type=text/html size=162 | https://www.psb-7.com/ | Mozilla/5.0 (Windows NT 10.0; 
+301 0.035526s redir=https://psb-7.com/ type=text/html size=162 | http://www.psb-7.com/ | Mozilla/5.0 (compatible; Yeti/
+301 0.014175s redir=https://psb-7.com/ type=text/html size=162 | http://www.psb-7.com/ | Mozilla/5.0 (iPhone; CPU iPhon
+301 0.015798s redir=https://psb-7.com/ type=text/html size=162 | http://www.psb-7.com/ | Mozilla/5.0 (Windows NT 10.0; 
+200 0.285441s redir= type=text/html; charset=utf-8 size=184516 | https://psb-7.com/index.html | Mozilla/5.0 (compatible; Yeti/
+200 0.612342s redir= type=text/html; charset=utf-8 size=184516 | https://psb-7.com/index.html | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.045016s redir= type=text/html; charset=utf-8 size=184516 | https://psb-7.com/index.html | Mozilla/5.0 (Windows NT 10.0; 
+200 0.046818s redir= type=text/plain; charset=utf-8 size=540 | https://psb-7.com/robots.txt | Mozilla/5.0 (compatible; Yeti/
+200 0.213345s redir= type=text/plain; charset=utf-8 size=540 | https://psb-7.com/robots.txt | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.208533s redir= type=text/plain; charset=utf-8 size=540 | https://psb-7.com/robots.txt | Mozilla/5.0 (Windows NT 10.0; 
+200 0.266583s redir= type=application/xml size=6945 | https://psb-7.com/sitemap.xml | Mozilla/5.0 (compatible; Yeti/
+200 0.234767s redir= type=application/xml size=6945 | https://psb-7.com/sitemap.xml | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.027444s redir= type=application/xml size=6945 | https://psb-7.com/sitemap.xml | Mozilla/5.0 (Windows NT 10.0; 
+200 0.271766s redir= type=application/xml size=33623 | https://psb-7.com/rss.xml | Mozilla/5.0 (compatible; Yeti/
+200 0.034107s redir= type=application/xml size=33623 | https://psb-7.com/rss.xml | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.038758s redir= type=application/xml size=33623 | https://psb-7.com/rss.xml | Mozilla/5.0 (Windows NT 10.0; 
+200 0.073989s redir= type=text/html; charset=utf-8 size=25786 | https://psb-7.com/work/224493501924.html | Mozilla/5.0 (compatible; Yeti/
+200 0.032716s redir= type=text/html; charset=utf-8 size=25786 | https://psb-7.com/work/224493501924.html | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.038237s redir= type=text/html; charset=utf-8 size=25786 | https://psb-7.com/work/224493501924.html | Mozilla/5.0 (Windows NT 10.0; 
+200 0.265161s redir= type=text/html; charset=utf-8 size=30996 | https://psb-7.com/service/kitchen.html | Mozilla/5.0 (compatible; Yeti/
+200 0.228030s redir= type=text/html; charset=utf-8 size=30996 | https://psb-7.com/service/kitchen.html | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.258851s redir= type=text/html; charset=utf-8 size=30996 | https://psb-7.com/service/kitchen.html | Mozilla/5.0 (Windows NT 10.0; 
+200 0.071776s redir= type=text/html; charset=utf-8 size=21686 | https://psb-7.com/area/gwangju.html | Mozilla/5.0 (compatible; Yeti/
+200 0.219734s redir= type=text/html; charset=utf-8 size=21686 | https://psb-7.com/area/gwangju.html | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.062961s redir= type=text/html; charset=utf-8 size=21686 | https://psb-7.com/area/gwangju.html | Mozilla/5.0 (Windows NT 10.0; 
+404 0.069841s redir= type=text/html; charset=utf-8 size=1939 | https://psb-7.com/nope | Mozilla/5.0 (compatible; Yeti/
+404 0.042607s redir= type=text/html; charset=utf-8 size=1939 | https://psb-7.com/nope | Mozilla/5.0 (iPhone; CPU iPhon
+404 0.233270s redir= type=text/html; charset=utf-8 size=1939 | https://psb-7.com/nope | Mozilla/5.0 (Windows NT 10.0; 
+200 0.062819s redir= type=text/plain; charset=utf-8 size=8354 | https://psb-7.com/llms.txt | Mozilla/5.0 (compatible; Yeti/
+200 0.040538s redir= type=text/plain; charset=utf-8 size=8354 | https://psb-7.com/llms.txt | Mozilla/5.0 (iPhone; CPU iPhon
+200 0.028061s redir= type=text/plain; charset=utf-8 size=8354 | https://psb-7.com/llms.txt | Mozilla/5.0 (Windows NT 10.0; 
+301 0.035950s redir=https://psb-7.com/ type=text/html size=162 | https://rnjstpgns041-sys.github.io/houselab-site/ | Mozilla/5.0 (compatible; Yeti/
+301 0.031875s redir=https://psb-7.com/ type=text/html size=162 | https://rnjstpgns041-sys.github.io/houselab-site/ | Mozilla/5.0 (iPhone; CPU iPhon
+301 0.022685s redir=https://psb-7.com/ type=text/html size=162 | https://rnjstpgns041-sys.github.io/houselab-site/ | Mozilla/5.0 (Windows NT 10.0; 
+404 0.035954s redir= type=text/html; charset=utf-8 size=9115 | https://rnjstpgns041-sys.github.io/ | Mozilla/5.0 (compatible; Yeti/
+404 0.049344s redir= type=text/html; charset=utf-8 size=9115 | https://rnjstpgns041-sys.github.io/ | Mozilla/5.0 (iPhone; CPU iPhon
+404 0.025577s redir= type=text/html; charset=utf-8 size=9115 | https://rnjstpgns041-sys.github.io/ | Mozilla/5.0 (Windows NT 10.0; 
+### headers yeti
+HTTP/2 200 
+server: GitHub.com
+content-type: text/html; charset=utf-8
+last-modified: Tue, 01 Dec 2026 14:29:57 GMT
+access-control-allow-origin: *
+strict-transport-security: max-age=31556952
+etag: "6b0ed9e5-2d0c4"
+expires: Wed, 02 Dec 2026 03:15:10 GMT
+cache-control: max-age=600
+x-proxy-cache: MISS
+x-github-request-id: FDE4:17A0B7:830E62:9BE53C:6B0F8AE6
+x-github-edge-region: iad
+accept-ranges: bytes
+date: Wed, 02 Dec 2026 03:05:17 GMT
+via: 1.1 varnish
+age: 7
+x-served-by: cache-iad-kiad7000093-IAD
+x-cache: HIT
+x-cache-hits: 1
+x-timer: S1796180717.034166,VS0,VE2
+vary: Accept-Encoding
+x-fastly-request-id: 627ab21c8ac468f1c67b013917de187b1ef8ebe4
+content-length: 184516
+
+HTTP/1.1 301 Moved Permanently
+Connection: keep-alive
+Content-Length: 162
+Server: GitHub.com
+Content-Type: text/html
+Location: https://psb-7.com/
+X-GitHub-Request-Id: A13C:3CF2D2:795280:9233FB:6B0F8AE7
+x-github-edge-region: iad
+Accept-Ranges: bytes
+Date: Wed, 02 Dec 2026 03:05:17 GMT
+Via: 1.1 varnish
+Age: 6
+X-Served-By: cache-iad-kcgs7200144-IAD
+X-Cache: HIT
+X-Cache-Hits: 1
+X-Timer: S1796180717.060262,VS0,VE2
+Vary: Accept-Encoding
+X-Fastly-Request-ID: 973692da3a920f978d9c08787df3ecfbc856cfdd
+
+HTTP/2 301 
+server: GitHub.com
+content-type: text/html
+location: https://psb-7.com/
+x-github-request-id: 64E4:21B45F:79D8B8:92B9AE:6B0F8AE5
+x-github-edge-region: iad
+accept-ranges: bytes
+date: Wed, 02 Dec 2026 03:05:17 GMT
+via: 1.1 varnish
+age: 5
+x-served-by: cache-iad-khef600038-IAD
+x-cache: HIT
+x-cache-hits: 1
+x-timer: S1796180717.092874,VS0,VE2
+vary: Accept-Encoding
+x-fastly-request-id: d7f61f73b61b2f21fe38fdad9c37037008f485e8
+content-length: 162
+
+### cert
+subject=CN=psb-7.com
+issuer=C=US, O=Let's Encrypt, CN=YR1
+notBefore=Nov 11 12:43:27 2026 GMT
+notAfter=Feb  9 12:43:26 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:psb-7.com, DNS:www.psb-7.com
+subject=CN=psb-7.com
+X509v3 Subject Alternative Name: 
+    DNS:psb-7.com, DNS:www.psb-7.com
+### robots live
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://psb-7.com/sitemap.xml
+### head live
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="c877a6e8ed1e9a1c13818fd3e07c0beb214525f1" />
+<link rel="canonical" href="https://psb-7.com/">
+<meta name="description" content="하우스랩건설은 경기 광주, 성남, 하남, 용인, 수원 및 서울·경기 지역 집수리 전문업체입니다. 싱크대 수리, 욕실 보수, 인덕션 설치, 가구 수리, 철거 및 원상복구까지 필요한 부분만 정확하게 시공합니다. 사진 무료 견적 상담.">
+<meta property="og:title" content="하우스랩건설 | 집수리 전문 · 필요한 부분만 정확하게">
+<meta property="og:image" content="https://psb-7.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="하우스랩건설, 우리 집 불편한 곳 필요한 부분만 정확하게 수리합니다. 010-5931-7025">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0D0D0B">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="하우스랩건설" href="https://psb-7.com/rss.xml">
+<link rel="preload" as="image" href="images/t/224407276139-2.webp" type="image/webp" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://psb-7.com/">
+<meta property="og:site_name" content="하우스랩건설">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="하우스랩건설 | 집수리 전문 · 필요한 부분만 정확하게">
+<meta name="twitter:description" content="경기 광주·성남·하남·용인·수원 및 서울·경기 집수리. 싱크대·욕실·가구·가전 설치·철거 복원. 사진 무료 견적.">
+<meta name="twitter:image" content="https://psb-7.com/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": "https://psb-7.com/#business", "name": "하우스랩건설", "alternateName": ["하우스랩", "하우스랩 집수리 및 종합 인테리어"], "url": "https://psb-7.com/", "telephone": "+82-10-5931-7025", "image": ["https://psb-7.com/og.jpg", "https://psb-7.com/images/224468665130-2.jpg"], "logo": "https://psb-7.com/apple-touch-icon.png", "description": "하우스랩건설은 경기 광주, 성남, 하남, 용인, 수원 및 서울·경기 지역 집수리 전문업체입니다. 싱크대 수리, 욕실 보수, 인덕션 설치, 가구 수리, 철거 및 원상복구까지 필요한 부분만 정확하게 시공합니다. 사진 무료 견적 상담.", "areaServed": [{"@type": "AdministrativeArea", "name": "경기도 광주시"}, {"@type": "AdministrativeArea", "name": "경기도 성남시"}, {"@type": "AdministrativeArea", "name": "경기도 하남시"}, {"@type": "AdministrativeArea", "name": "경기도 용인시"}, {"@type": "AdministrativeArea", "name": "경기도 수원시"}, {"@type": "AdministrativeArea", "name": "경기도 이천시"}, {"@type": "AdministrativeArea", "name": "서울특별시 송파구"}, {"@type": "AdministrativeArea", "name": "서울특별시 강동구"}, {"@type": "AdministrativeArea", "name": "서울특별시 강남구"}, {"@type": "AdministrativeArea", "name": "서울특별시 서초구"}, {"@type": "AdministrativeArea", "name": "서울특별시 광진구"}, {"@type": "AdministrativeArea", "name": "서울특별시 성동구"}, {"@type": "AdministrativeArea", "name": "서울특별시 마포구"}, {"@type": "AdministrativeArea", "name": "서울특별시 영등포구"}, {"@type": "AdministrativeArea", "name": "서울특별시 노원구"}, {"@type": "
+### visible text length (no JS)
+7598
+ 하우스랩건설 집수리 전문 | 경기 광주·성남·하남·용인·수원 싱크대·욕실·가전 설치 하우스랩건설 시공 분야 전후 비교 고객 후기 작업 기록 참고 가격 진행 방법 현장 사진 업체 소개 시공 지역 010-5931-7025 전화하기 하우스랩건설 집수리 및 종합 인테리어 사진 견적 전화 상담 무엇을 고칠까요? 주방 수리 싱크대·상판·수전 욕실 수리 변기·세면대·타일 가전 설치 인덕션·건조기 가구·문 수리 경첩·롤러·문짝 철거·복원 TV 철거·벽면 복원 기타 집수리 조명·마루·방수 둘러보기 처음으로 › 시공 분야 › 고객 후기 › 참고 가격 › 시공 전후 사진 › 작업 기록 › 진행 방법 › 견적 기준·시공 후 점검 › 실제 현장 사진 › 자주 묻는 질문 › 업체 소개 › 시공 지역 › 무료견적 문자하기 › 작업 중에는 전화를 못 받을 때가 많아요. 사진과 함께 문자 주시면 확인 후 연락드립니다. 하우스랩건설 | 집수리 및 종합 인테리어 우리 집 불편한 곳, 필요한 부분만 정확하게 수리합니다. 싱크대 수리 · 욕실 보수 · 가구 수리 · 가전 설치 · 철거 및 원상복구 경기 광주 · 성남 · 하남 · 용인 · 수원 및 서울·경기 출장 사진 상담 무료 견적 직접 시공 전화하기 무료견적 문자하기 010-5931-7025 1 전화 · 문자 2 사진 확인 3 방문 시공 시공 분야 눌러서 세부 작업 보기 주방 수리 6 › 싱크대 문짝·경첩 상판 크랙 복원 싱크볼·수전 교체 팝업 배수구 하부장 리폼 식기세척기 급수 밸브 욕실 수리 5 › 변기 하부 보수 변기 테두리 백시멘트 세면대 누수·배관 들뜬 타일 재부착 실리콘 재시공 가전 설치 6 › 인덕션·하이라이트 가스레인지 교체 식기세척기 설치 세탁기 위 건조기 건조기 렉·선반 빌트인 콤보 가구·문 수리 6 › 싱크대 경첩 교체 붙박이장 롤러 슬라이딩 도어 서랍·레일 문짝·문틀 교체 손잡이·도어락 철거·복원 5 › 아트월 TV 철거·구멍 복원 앙카 제거·벽면 복원 상부장·냉장고장 철거 빌트인 냉장고 철거·폐기 이사 전 원상복구 기타 집수리 6 › 조명·콘센트 교체 마루·장판·데코타일 도배 방수·실리콘 몰딩·선반·커튼레일 베란다·외부 보수 하우스랩 은 다양한 생활 수리와 설치·철거 작업을 진행합니다. 작업 가능 여부는 현장 사진과 내용을 확인한 후 안내해 드립니다. 01 사진으로 먼저 확인 방문 전에 사진으로 자재와 시간을 가늠해 헛걸음을 줄입니다. 02 필요한 곳만 정확히 전체 공사 대신 문제 부위만 고쳐 비용과 기간을 아낍니다. 03 보양부터 정리까지 주변을 덮고 작업한 뒤 먼지와 자재까지 치우고 마칩니다. 04 모든 현장 공개 작업 과정을 사진과 함께 블로그에 그대로 기록합니다. Services 새로 짓기보다, 지금 집을 고쳐 씁니다 주방과 욕실 수리부터 가전 설치, 철거·복원까지. 블로그에 올린 실제 작업을 기준으로 여섯 분야로 나눴습니다. 주방 수리 상판 가공부터 하부장 구조 변경까지 필요한 부분만 손봅니다. 싱크볼·수전 교체 상판 균열 복원 싱크대 문짝·하부장 리폼 식기세척기 급수 밸브 주방 수리 사
+### sitemap xmllint
+ok 75
+rss ok 74
+### naver search
+site:psb-7.com [nexearch] len=73197 psb7hits=psb-7.com psb-7.com : 네이버 검색 psb-7.com 검색 결과 psb-7.com&amp;from=tsearch psb-7.com&amp;nso=p%3A1d&amp;nso_open=1  noresult=1
+site:psb-7.com [webkr] len=73176 psb7hits=psb-7.com psb-7.com : 네이버 검색 psb-7.com 검색 결과 psb-7.com&amp;from=tsearch psb-7.com&amp;nso=p%3A1d&amp;nso_open=1  noresult=1
+psb-7.com [nexearch] len=854240 psb7hits=psb-7.com psb-7.com : 네이버 검색 psb-7.com 검색 결과 psb-7.com%22%2C%22seedIndex%22%3A%221%22%2C%22type%22%3A%22ALL%22%2C%22order%22%3A%22RELATED%22%2C%22filter%22%3A%5B%22LOW_QUALITY_LEVEL_3%22%2C%22NXOPEN_0%22%5D%2C%22now%22%3A%220%22%7D&amp;recType=CLIP_SEARCH&amp;seedMediaId=6acb1b234aceb474d85a57bb&amp;serviceType=CLIP psb-7.com%22%2C%22seedIndex%22%3A%221%22%2C%22type%22%3A%22ALL%22%2C%22order%22%3A%22RELATED%22%2C%22filter%22%3A%5B%22LOW_QUALITY_LEVEL_3%22%2C%22NXOPEN_0%22%5D%2C%22now%22%3A%220%22%7D&recType=CLIP_SEARCH&seedMediaId=6acb1b234aceb474d85a57bb&serviceType=CLIP  noresult=0
+psb-7.com [webkr] len=854550 psb7hits=psb-7.com psb-7.com : 네이버 검색 psb-7.com 검색 결과 psb-7.com%22%2C%22seedIndex%22%3A%221%22%2C%22type%22%3A%22ALL%22%2C%22order%22%3A%22RELATED%22%2C%22filter%22%3A%5B%22LOW_QUALITY_LEVEL_3%22%2C%22NXOPEN_0%22%5D%2C%22now%22%3A%220%22%7D&amp;recType=CLIP_SEARCH&amp;seedMediaId=6acb1b234aceb474d85a57bb&amp;serviceType=CLIP psb-7.com%22%2C%22seedIndex%22%3A%221%22%2C%22type%22%3A%22ALL%22%2C%22order%22%3A%22RELATED%22%2C%22filter%22%3A%5B%22LOW_QUALITY_LEVEL_3%22%2C%22NXOPEN_0%22%5D%2C%22now%22%3A%220%22%7D&recType=CLIP_SEARCH&seedMediaId=6acb1b234aceb474d85a57bb&serviceType=CLIP  noresult=0
+하우스랩건설 [nexearch] len=724815 psb7hits= noresult=0
+하우스랩건설 [webkr] len=724796 psb7hits= noresult=0
+"psb-7.com" [nexearch] len=859266 psb7hits=psb-7.com%22 psb-7.com%22&amp;from=tsearch psb-7.com%22&amp;nso=p%3A1d&amp;nso_open=1 psb-7.com%22&amp;nso=p%3A1h&amp;nso_open=1 psb-7.com%22&amp;nso=p%3A1m&amp;nso_open=1  noresult=0
+"psb-7.com" [webkr] len=859683 psb7hits=psb-7.com%22 psb-7.com%22&amp;from=tsearch psb-7.com%22&amp;nso=p%3A1d&amp;nso_open=1 psb-7.com%22&amp;nso=p%3A1h&amp;nso_open=1 psb-7.com%22&amp;nso=p%3A1m&amp;nso_open=1  noresult=0
+### bing/ddg site:
