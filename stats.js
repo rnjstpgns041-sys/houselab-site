@@ -19,6 +19,6 @@
     if (!a || !window.goatcounter || !window.goatcounter.count) return;
     var h = a.getAttribute("href") || "";
     var kind = h.indexOf("tel:") === 0 ? "전화" : h.indexOf("sms:") === 0 ? "문자" : "블로그";
-    window.goatcounter.count({ path: kind + "-버튼", title: kind + " 버튼 클릭 (" + location.pathname + ")", event: true });
+    window.goatcounter.count({ path: kind + "-버튼" + location.pathname, title: kind + " 버튼 클릭", event: true });
   }, true);
 })();
