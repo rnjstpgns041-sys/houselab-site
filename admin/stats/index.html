@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D0D0B">
+<title>하우스랩건설 방문 통계</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0D0D0B;--card:#17160F;--line:#2A281F;--gold:#C8A96A;--gold2:#E8D5A6;--ink:#F4EFE4;--mute:#9C978A;--blue:#7FB2E5;--green:#7CC49A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.45;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(13,13,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:19px;font-weight:800;letter-spacing:-.02em}
+h1 small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:12px;padding:10px 0;font:inherit;font-weight:700;font-size:15px}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#16150F}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tile .l{font-size:14px;color:var(--mute)}
+.tile .v{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:2px}
+.tile .s{font-size:13px;color:var(--mute);margin-top:2px}
+.tile.hero{grid-column:1/-1}
+.tile.hero .v{font-size:44px;color:var(--gold2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.card h2{font-size:17px;font-weight:800;margin-bottom:2px}
+.card .sub{font-size:13px;color:var(--mute);margin-bottom:12px}
+.chart{position:relative;height:150px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line)}
+.chart .b{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:pointer}
+.chart .b i{display:block;width:100%;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
+.chart .b.z i{background:var(--line)}
+.chart .b.sel i,.chart .b:hover i{background:var(--gold2)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.tip{min-height:22px;font-size:14px;color:var(--gold2);margin-top:8px;font-weight:600}
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.list .c{font-weight:800;font-variant-numeric:tabular-nums}
+.list .bar{grid-column:1/-1;height:6px;background:#22201A;border-radius:3px;overflow:hidden}
+.list .bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.login{margin-top:28px}
+.login p{color:var(--mute);font-size:15px;margin:8px 0}
+.login ol{padding-left:20px;color:var(--ink);font-size:15px}
+.login ol li{margin:6px 0}
+.login input{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0F0E0A;color:var(--ink);font:inherit}
+.login .go{width:100%;margin-top:10px;background:var(--gold);color:#16150F;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800}
+.err{color:#F08A7E;font-size:14px;margin-top:10px}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:18px}
+.hours{height:90px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>방문 통계<small>하우스랩건설 · psb-7.com</small></h1><button class="btn" id="refresh" hidden>새로고침</button></div></header>
+<main class="wrap">
+
+<section id="login" class="login" hidden>
+  <div class="card">
+    <h2>처음 한 번만 연결하면 됩니다</h2>
+    <p>GoatCounter에서 만든 "API 키"를 아래 칸에 붙여넣어 주세요. 이 휴대폰에만 저장되고, 키가 없는 사람은 통계를 볼 수 없습니다.</p>
+    <ol>
+      <li><b>psb7.goatcounter.com</b> 에 로그인</li>
+      <li>오른쪽 위 <b>사용자 메뉴</b> → <b>API</b></li>
+      <li><b>Read statistics</b> 에 체크하고 <b>Create</b></li>
+      <li>나온 긴 글자(키)를 복사해서 아래에 붙여넣기</li>
+    </ol>
+    <input id="key" type="password" autocomplete="off" placeholder="API 키 붙여넣기">
+    <button class="go" id="save">통계 보기</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</section>
+
+<section id="dash" hidden>
+  <div class="tabs" id="tabs">
+    <button data-d="1">오늘</button><button data-d="7" class="on">7일</button><button data-d="30">30일</button><button data-d="90">90일</button>
+  </div>
+  <div class="kpi">
+    <div class="tile hero"><div class="l">방문</div><div class="v" id="kVisit">-</div><div class="s" id="kVisitS"></div></div>
+    <div class="tile"><div class="l">📞 전화 버튼</div><div class="v" id="kTel">-</div><div class="s">누른 횟수</div></div>
+    <div class="tile"><div class="l">💬 문자 버튼</div><div class="v" id="kSms">-</div><div class="s">누른 횟수</div></div>
+  </div>
+
+  <div class="card"><h2 id="trendTitle">날짜별 방문</h2><div class="sub">막대를 누르면 숫자가 나옵니다</div>
+    <div class="chart" id="trend"></div><div class="axis" id="trendAxis"></div><div class="tip" id="trendTip"></div></div>
+
+  <div class="card"><h2>어디서 왔나요</h2><div class="sub">네이버·구글·AI 등 들어온 경로</div><ul class="list" id="refs"></ul></div>
+
+  <div class="card"><h2>많이 본 페이지</h2><div class="sub">손님이 많이 본 화면 순서</div><ul class="list" id="pages"></ul></div>
+
+  <div class="card"><h2>전화·문자 누른 페이지</h2><div class="sub">어느 화면을 보다가 연락했는지</div><ul class="list" id="calls"></ul></div>
+
+  <div class="card"><h2>많이 오는 시간대</h2><div class="sub">하루 중 방문이 많은 시간 (한국 시간)</div>
+    <div class="chart hours" id="hours"></div><div class="axis"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>23시</span></div><div class="tip" id="hourTip"></div></div>
+
+  <div class="card"><h2>기기</h2><div class="sub">휴대폰·컴퓨터 종류</div><ul class="list" id="sys"></ul></div>
+
+  <div class="foot" id="updated"></div>
+  <div class="foot"><button class="btn" id="logout">이 휴대폰에서 연결 해제</button></div>
+</section>
+</main>
+
+<script>
+(function () {
+  var API = "https://psb7.goatcounter.com/api/v0";
+  var KEY_NAME = "hl_gc_key";
+  var days = 7;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return (n || 0).toLocaleString("ko-KR"); };
+
+  // ---------- 이름 바꾸기 (영어 → 한글) ----------
+  var CAT = { kitchen: "주방", bathroom: "욕실", appliance: "가전 설치", repair: "가구·문", removal: "철거·복원", etc: "기타 집수리" };
+  var AREA = {"kitchen": "주방 수리", "bathroom": "욕실 수리", "appliance": "가전 설치", "repair": "가구·문 수리", "removal": "철거·복원", "etc": "기타 집수리", "gwangju": "경기 광주", "seongnam": "성남", "hanam": "하남", "yongin": "용인", "suwon": "수원", "songpa": "서울 송파", "gangdong": "서울 강동", "gangnam": "서울 강남", "seocho": "서울 서초", "gwangjin": "서울 광진", "seongdong": "서울 성동", "mapo": "서울 마포", "yeongdeungpo": "서울 영등포", "nowon": "서울 노원", "gangseo": "서울 강서", "icheon": "이천", "namyangju": "남양주", "guri": "구리", "yeoju": "여주", "yangpyeong": "양평", "anyang": "안양", "gwacheon": "과천", "uiwang": "의왕", "gunpo": "군포", "hwaseong": "화성", "osan": "오산", "pyeongtaek": "평택", "gwangmyeong": "광명", "bucheon": "부천", "goyang": "고양", "gimpo": "김포", "siheung": "시흥", "ansan": "안산", "uijeongbu": "의정부", "incheon": "인천"};
+  function pageName(h) {
+    var p = h.path || "";
+    if (p === "/" || p === "/index.html") return "홈 (첫 화면)";
+    var m;
+    if ((m = p.match(/^\/service\/([a-z]+)/))) return (CAT[m[1]] || m[1]) + " 서비스 페이지";
+    if ((m = p.match(/^\/area\/([a-z]+)/))) return (AREA[m[1]] || m[1]) + " 지역 페이지";
+    if (/^\/work\//.test(p)) return "작업 기록: " + cleanTitle(h.title || p);
+    return cleanTitle(h.title) || p;
+  }
+  function cleanTitle(t) { return (t || "").replace(/\s*[|·-]\s*하우스랩건설.*$/, "").trim(); }
+  function refName(r) {
+    var n = (r.name || "").toLowerCase();
+    if (!n) return "직접 방문 (주소 입력·즐겨찾기·문자 링크)";
+    if (n.indexOf("blog.naver") >= 0 || n.indexOf("m.blog.naver") >= 0) return "네이버 블로그";
+    if (n.indexOf("naver") >= 0) return "네이버 검색";
+    if (n.indexOf("google") >= 0) return "구글";
+    if (n.indexOf("daum") >= 0 || n.indexOf("kakao") >= 0) return "다음·카카오";
+    if (n.indexOf("bing") >= 0) return "빙";
+    if (/chatgpt|openai/.test(n)) return "AI · 챗GPT";
+    if (/perplexity/.test(n)) return "AI · 퍼플렉시티";
+    if (/gemini|bard/.test(n)) return "AI · 제미나이";
+    if (/claude/.test(n)) return "AI · 클로드";
+    if (/copilot/.test(n)) return "AI · 코파일럿";
+    if (/instagram/.test(n)) return "인스타그램";
+    if (/facebook/.test(n)) return "페이스북";
+    if (/youtube/.test(n)) return "유튜브";
+    return r.name;
+  }
+  function sysName(n) {
+    var m = { "iOS": "아이폰 (iOS)", "Android": "안드로이드 폰", "Windows": "윈도우 컴퓨터", "macOS": "맥 컴퓨터", "Linux": "리눅스", "Chrome OS": "크롬북" };
+    return m[n] || n || "알 수 없음";
+  }
+
+  // ---------- API ----------
+  function range() {
+    var end = new Date();
+    var start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+    return "start=" + encodeURIComponent(start.toISOString()) + "&end=" + encodeURIComponent(end.toISOString());
+  }
+  function get(path, key) {
+    return fetch(API + path + (path.indexOf("?") >= 0 ? "&" : "?") + range(), {
+      headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json" }
+    }).then(function (r) {
+      if (r.status === 401 || r.status === 403) throw new Error("auth");
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+
+  // ---------- 그리기 ----------
+  function list(el, rows, empty) {
+    rows = rows.filter(function (r) { return r.c > 0; });
+    if (!rows.length) { el.innerHTML = '<li class="empty">' + empty + "</li>"; return; }
+    var max = Math.max.apply(null, rows.map(function (r) { return r.c; }));
+    el.innerHTML = rows.slice(0, 10).map(function (r) {
+      return '<li><span class="n"></span><span class="c">' + fmt(r.c) + '</span><span class="bar"><i style="width:' + Math.max(3, r.c / max * 100) + '%"></i></span></li>';
+    }).join("");
+    [].forEach.call(el.querySelectorAll(".n"), function (s, i) { s.textContent = rows[i].n; s.title = rows[i].n; });
+  }
+  function bars(el, tipEl, vals, labels, tipFmt) {
+    var max = Math.max(1, Math.max.apply(null, vals));
+    el.innerHTML = vals.map(function (v, i) {
+      return '<div class="b' + (v ? "" : " z") + '" data-i="' + i + '" title="' + labels[i] + " " + v + '"><i style="height:' + (v ? Math.max(3, v / max * 100) : 1.5) + '%"></i></div>';
+    }).join("");
+    tipEl.textContent = "";
+    el.onclick = el.onmouseover = function (e) {
+      var b = e.target.closest(".b"); if (!b) return;
+      [].forEach.call(el.children, function (c) { c.classList.remove("sel"); });
+      b.classList.add("sel");
+      var i = +b.dataset.i; tipEl.textContent = tipFmt(labels[i], vals[i]);
+    };
+  }
+  function md(d) { var p = d.split("-"); return +p[1] + "월 " + +p[2] + "일"; }
+
+  function load() {
+    var key = localStorage.getItem(KEY_NAME);
+    if (!key) { $("login").hidden = false; $("dash").hidden = true; $("refresh").hidden = true; return; }
+    $("login").hidden = true; $("dash").hidden = false; $("refresh").hidden = false;
+    $("updated").textContent = "불러오는 중…";
+    Promise.all([
+      get("/stats/total", key),
+      get("/stats/hits?limit=100", key),
+      get("/stats/toprefs?limit=30", key),
+      get("/stats/systems?limit=10", key)
+    ]).then(function (res) {
+      var tot = res[0], hits = res[1].hits || [], refs = res[2].stats || [], sys = res[3].stats || [];
+      var pages = hits.filter(function (h) { return !h.event; });
+      var ev = hits.filter(function (h) { return h.event; });
+      var sum = function (arr, pre) { return arr.filter(function (h) { return h.path.indexOf(pre) === 0; }).reduce(function (a, h) { return a + h.count; }, 0); };
+      var visits = tot.total || 0;
+      $("kVisit").textContent = fmt(visits) + "회";
+      $("kVisitS").textContent = days === 1 ? "오늘 들어온 방문" : "최근 " + days + "일 동안 들어온 방문";
+      $("kTel").textContent = fmt(sum(ev, "전화-버튼"));
+      $("kSms").textContent = fmt(sum(ev, "문자-버튼"));
+
+      var st = tot.stats || [];
+      if (days === 1) {
+        // 오늘: 시간별
+        var hr = (st[st.length - 1] || {}).hourly || [];
+        var hv = []; for (var i = 0; i < 24; i++) hv.push(hr[i] || 0);
+        $("trendTitle").textContent = "오늘 시간별 방문";
+        bars($("trend"), $("trendTip"), hv, hv.map(function (_, i) { return i + "시"; }), function (l, v) { return l + " · " + v + "회"; });
+        $("trendAxis").innerHTML = "<span>0시</span><span>12시</span><span>23시</span>";
+      } else {
+        $("trendTitle").textContent = "날짜별 방문";
+        bars($("trend"), $("trendTip"), st.map(function (s) { return s.daily || 0; }), st.map(function (s) { return md(s.day); }), function (l, v) { return l + " · " + v + "회"; });
+        $("trendAxis").innerHTML = st.length ? "<span>" + md(st[0].day) + "</span><span>" + md(st[st.length - 1].day) + "</span>" : "";
+      }
+      var hsum = []; for (var h = 0; h < 24; h++) hsum.push(0);
+      st.forEach(function (s) { (s.hourly || []).forEach(function (v, i) { hsum[i] += v || 0; }); });
+      bars($("hours"), $("hourTip"), hsum, hsum.map(function (_, i) { return i + "시"; }), function (l, v) { return l + "대 · " + v + "회"; });
+
+      // 경로: 같은 이름끼리 합치기
+      var agg = {};
+      refs.forEach(function (r) { var n = refName(r); agg[n] = (agg[n] || 0) + r.count; });
+      var refTotal = Object.keys(agg).reduce(function (a, k) { return a + agg[k]; }, 0);
+      if (visits > refTotal) agg["직접 방문 (주소 입력·즐겨찾기·문자 링크)"] = (agg["직접 방문 (주소 입력·즐겨찾기·문자 링크)"] || 0) + (visits - refTotal);
+      list($("refs"), Object.keys(agg).map(function (k) { return { n: k, c: agg[k] }; }).sort(function (a, b) { return b.c - a.c; }), "아직 기록이 없습니다");
+
+      list($("pages"), pages.map(function (h) { return { n: pageName(h), c: h.count }; }), "아직 기록이 없습니다");
+
+      var cagg = {};
+      ev.forEach(function (h) {
+        var m = h.path.match(/^(전화|문자|블로그)-버튼(.*)$/); if (!m) return;
+        var where = m[2] ? pageName({ path: m[2], title: "" }) : "(페이지 기록 전)";
+        var k = (m[1] === "전화" ? "📞 " : m[1] === "문자" ? "💬 " : "📝 ") + where;
+        cagg[k] = (cagg[k] || 0) + h.count;
+      });
+      list($("calls"), Object.keys(cagg).map(function (k) { return { n: k, c: cagg[k] }; }).sort(function (a, b) { return b.c - a.c; }), "아직 전화·문자 버튼을 누른 기록이 없습니다");
+
+      list($("sys"), sys.map(function (s) { return { n: sysName(s.name), c: s.count }; }), "아직 기록이 없습니다");
+      var t = new Date();
+      $("updated").textContent = t.getHours() + "시 " + String(t.getMinutes()).padStart(2, "0") + "분 기준";
+    }).catch(function (e) {
+      if (e.message === "auth") {
+        localStorage.removeItem(KEY_NAME);
+        $("loginErr").textContent = "키가 맞지 않거나 'Read statistics' 권한이 없습니다. 다시 만들어 붙여넣어 주세요.";
+        load();
+      } else {
+        $("updated").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.";
+      }
+    });
+  }
+
+  $("save").onclick = function () {
+    var k = $("key").value.trim();
+    if (!k) { $("loginErr").textContent = "키를 붙여넣어 주세요."; return; }
+    localStorage.setItem(KEY_NAME, k); $("key").value = ""; $("loginErr").textContent = ""; load();
+  };
+  $("logout").onclick = function () { localStorage.removeItem(KEY_NAME); load(); };
+  $("refresh").onclick = load;
+  $("tabs").onclick = function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); });
+    days = +b.dataset.d; load();
+  };
+  load();
+})();
+</script>
+</body>
+</html>
