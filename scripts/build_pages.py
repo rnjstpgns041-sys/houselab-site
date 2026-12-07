@@ -349,6 +349,7 @@ def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img="", extra_
 <script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>
 {"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in extra_ld)}
 <style>{CSS}</style>
+<script src="/stats.js" defer></script>
 </head><body data-sms="{e(sms_ctx or h1.split('<br>')[0])}">
 <header><div class="wrap"><a class="logo" href="../">하우스랩건설</a><a class="call" href="tel:{TEL_RAW}">전화하기</a></div></header>
 <main>
