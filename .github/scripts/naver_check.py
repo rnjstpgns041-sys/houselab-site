@@ -1,4 +1,4 @@
-"""네이버 통합검색에서 psb-7.com 노출 여부를 키워드별로 확인 (사이트에는 영향 없음). 실행 2026-11-30"""
+"""네이버 통합검색에서 psb-7.com 노출 여부를 키워드별로 확인 (사이트에는 영향 없음). 실행 2026-12-08"""
 import json, re, time, glob, html, urllib.parse, urllib.request, os
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
