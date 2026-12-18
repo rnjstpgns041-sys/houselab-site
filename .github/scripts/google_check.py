@@ -1,4 +1,4 @@
-"""구글·빙에서 psb-7.com 노출 여부를 키워드별로 확인 (사이트에는 영향 없음)."""
+"""빙(구글은 자동검색 차단됨)에서 psb-7.com 노출 여부를 키워드별로 확인 (사이트에는 영향 없음)."""
 import json, re, time, html, urllib.parse, urllib.request, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 src = open(os.path.join(os.path.dirname(__file__), "naver_check.py"), encoding="utf-8").read()
@@ -19,6 +19,14 @@ def links(page):
     out = []
     for h in re.findall(r'href="([^"]+)"', page):
         h = html.unescape(h)
+        if "bing.com/ck/a" in h:
+            u = urllib.parse.parse_qs(urllib.parse.urlparse(h).query).get("u", [""])[0]
+            if u.startswith("a1"):
+                import base64
+                try:
+                    h = base64.urlsafe_b64decode(u[2:] + "=" * (-len(u[2:]) % 4)).decode("utf-8", "replace")
+                except Exception:
+                    pass
         if h.startswith("/url?"):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(h).query)
             h = (q.get("q") or q.get("url") or [""])[0]
@@ -35,18 +43,19 @@ res = []
 for k in KW:
     row = {"kw": k}
     q = urllib.parse.quote(k)
-    for eng, url in (("google", f"https://www.google.com/search?q={q}&hl=ko&gl=kr&num=20&gbv=1"),
-                     ("bing", f"https://www.bing.com/search?q={q}&setlang=ko&cc=KR&count=30")):
+    for eng, url in (("bing", f"https://www.bing.com/search?q={q}&setlang=ko&cc=KR&count=30")):
         try:
             p = fetch(url, UAS[eng]); L = links(p)
             hit = [i for i, h in enumerate(L) if TARGET in h]
+            if not hit and TARGET in p:
+                hit = [len(L)]; L.append("(페이지 안에 psb-7.com 표시)")
             row[eng] = {"rank": hit[0] + 1 if hit else None, "urls": [L[i] for i in hit][:3], "n": len(L),
                         "blocked": ("unusual traffic" in p or "/sorry/" in p or "captcha" in p.lower()), "len": len(p)}
         except Exception as e:
             row[eng] = {"error": str(e)[:120]}
         time.sleep(4)
     res.append(row)
-    print(k, "|", row["google"].get("rank"), row["google"].get("blocked"), row["google"].get("n"), "|", row["bing"].get("rank"), row["bing"].get("n"), flush=True)
+    print(k, "|", row["bing"].get("rank"), row["bing"].get("n"), flush=True)
 
 os.makedirs("google", exist_ok=True)
 json.dump(res, open("google/result.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
