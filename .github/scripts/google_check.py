@@ -43,7 +43,7 @@ res = []
 for k in KW:
     row = {"kw": k}
     q = urllib.parse.quote(k)
-    for eng, url in (("bing", f"https://www.bing.com/search?q={q}&setlang=ko&cc=KR&count=30")):
+    for eng, url in (("bing", f"https://www.bing.com/search?q={q}&setlang=ko&cc=KR&count=30"),):
         try:
             p = fetch(url, UAS[eng]); L = links(p)
             hit = [i for i, h in enumerate(L) if TARGET in h]
