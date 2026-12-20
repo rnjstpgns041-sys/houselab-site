@@ -574,7 +574,9 @@ def main():
             "Perplexity-User", "Google-Extended", "Googlebot", "Bingbot", "Yeti", "Applebot", "Applebot-Extended"]
     open("robots.txt", "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
-        + f"Sitemap: {SITE}/sitemap.xml\n")
+        + f"Sitemap: {SITE}/sitemap.xml\n"
+        # 다음 웹마스터도구 인증 줄(지우면 인증 풀림)
+        + "\n#DaumWebMasterTool:72ef20599f27d971f3e073819bccc1e77174fc02b9f199f1c4e3d87467782030:ubzIveTGtsxhBV8rQHuYmA==\n")
     open("llms.txt", "w", encoding="utf-8").write(llms_txt(works))
 
 if __name__ == "__main__":
