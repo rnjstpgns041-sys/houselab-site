@@ -2,7 +2,7 @@ name: 네이버 색인 요청
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # 매일 오전 8시 (한국 시간)
+    - cron: "0 10 * * *"   # 매일 저녁 7시 (한국 시간): 09시·18시 블로그 글 가져오기 뒤라 새 글이 그날 바로 알려짐
   workflow_dispatch:
 
 permissions:
