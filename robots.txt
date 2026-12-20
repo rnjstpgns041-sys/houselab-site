@@ -44,3 +44,5 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://psb-7.com/sitemap.xml
+
+#DaumWebMasterTool:72ef20599f27d971f3e073819bccc1e77174fc02b9f199f1c4e3d87467782030:ubzIveTGtsxhBV8rQHuYmA==
