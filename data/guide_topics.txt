@@ -17,21 +17,21 @@ done kitchen|양념장·슬라이딩 수납장 레일 고장과 맞춤 제작
 done kitchen|인조대리석 상판 연마·광택으로 되살릴 수 있는 경우
 done kitchen|인조대리석 상판 얼룩·탄 자국 제거 범위
 done kitchen|아일랜드 식탁 상판 절단·축소할 때 확인할 것
-kitchen|주방 상판 앞선 이가 나간 자리 보수
-kitchen|싱크대 문짝 필름 들뜸 보수와 교체 판단
-kitchen|싱크대 문짝 손잡이 교체와 구멍 위치 맞추기
-kitchen|식기세척기 급수 밸브 교체와 누수 점검
-kitchen|주방 실리콘 곰팡이, 재시공 순서
-kitchen|오븐장 철거하고 식기세척기 자리 만들기
-bathroom|변기 흔들림 원인과 하부 고정 보수
-bathroom|변기 테두리 백시멘트 교체 시기
-bathroom|변기 물이 계속 흐를 때 부속 점검 순서
-bathroom|변기 교체할 때 배수 거리 확인
-bathroom|세면대 아래 물 샘 원인 찾기
-bathroom|세면대 팝업 배수구 교체
-bathroom|세면대 수전 교체 순서
-bathroom|세면대 상판 균열 보수, 천연 대리석일 때
-bathroom|욕조 재코팅으로 될 때와 교체해야 할 때
+done kitchen|주방 상판 앞선 이가 나간 자리 보수
+done kitchen|싱크대 문짝 필름 들뜸 보수와 교체 판단
+done kitchen|싱크대 문짝 손잡이 교체와 구멍 위치 맞추기
+done kitchen|식기세척기 급수 밸브 교체와 누수 점검
+done kitchen|주방 실리콘 곰팡이, 재시공 순서
+done kitchen|오븐장 철거하고 식기세척기 자리 만들기
+done bathroom|변기 흔들림 원인과 하부 고정 보수
+done bathroom|변기 테두리 백시멘트 교체 시기
+done bathroom|변기 물이 계속 흐를 때 부속 점검 순서
+done bathroom|변기 교체할 때 배수 거리 확인
+done bathroom|세면대 아래 물 샘 원인 찾기
+done bathroom|세면대 팝업 배수구 교체
+done bathroom|세면대 수전 교체 순서
+done bathroom|세면대 상판 균열 보수, 천연 대리석일 때
+done bathroom|욕조 재코팅으로 될 때와 교체해야 할 때
 bathroom|세면대 코팅 변색·균열 복원
 bathroom|들뜬 욕실 벽타일 재부착
 bathroom|깨진 욕실 바닥 타일 부분 교체
