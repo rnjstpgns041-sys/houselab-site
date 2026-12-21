@@ -1,7 +1,10 @@
 """posts.json을 읽어 시공 분야별 페이지(service/*.html), sitemap.xml, robots.txt를 만듭니다.
 네이버·구글 검색이 분야별 페이지와 실제 시공 사례를 읽을 수 있도록 글 내용을 HTML에 그대로 넣습니다.
 GitHub Actions에서 블로그 동기화 후 자동으로 실행됩니다."""
-import datetime, html, json, os, re, time
+import datetime, html, json, os, re, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guides import GUIDES  # 집수리 안내 글 (실제 시공 글 기준으로 쓴 내용)
 
 SITE = "https://psb-7.com"
 TEL = "010-5931-7025"
@@ -173,6 +176,10 @@ footer{background:var(--night);color:#8E887B;font-size:14px;padding:30px 0;text-
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}.facts li{font-size:14.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .facts a{color:var(--accent);font-weight:700;text-decoration:none}
 .rec .blogl{margin-top:22px}.blogl a{color:var(--accent);font-weight:700}
+.guide{max-width:760px;margin:0 auto}.guide h2{text-align:left;font-size:clamp(23px,3vw,29px);margin:44px 0 12px}.guide h2:first-child{margin-top:0}
+.guide p{margin:0 0 14px;line-height:1.8}.guide ul,.guide ol{margin:0 0 16px;padding-left:22px;line-height:1.75}.guide li{padding:3px 0}
+.gtoc{max-width:760px;margin:0 auto 34px;padding:16px 20px;border-radius:16px;background:var(--alt);border-left:3px solid var(--gold)}.gtoc b{display:block;font-size:14px;color:var(--accent);margin-bottom:6px}.gtoc ol{margin:0;padding-left:20px}.gtoc a{text-decoration:none}
+.gnote{max-width:760px;margin:26px auto 0;font-size:15px;color:var(--muted)}.gnote a{color:var(--accent);font-weight:700}
 @media(max-width:600px){.ba{gap:8px}.ba img{border-radius:12px}}
 @media(max-width:900px){.cases{grid-template-columns:1fr 1fr}.olinks{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cases{grid-template-columns:1fr}.hero{padding:40px 0 36px}.items li{font-size:13px;padding:5px 10px}section{padding:48px 0}.btn{font-size:16px;padding:0 18px}}
@@ -326,7 +333,7 @@ SMS_JS = ("(function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)|
 def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img="", extra_ld=(), sms_ctx="", noindex=False):
     # 경로 표시(홈 › 시공 분야 › 주방 수리)를 검색에도 알려 준다
     names = [re.sub(r"<[^>]+>", "", x).strip() for x in crumb.split("›")]
-    hubs = {"시공 분야": SITE + "/#services", "출장 지역": SITE + "/#area", "시공 사례": SITE + "/#cases"}
+    hubs = {"집수리 안내": SITE + "/guide/", "시공 분야": SITE + "/#services", "출장 지역": SITE + "/#area", "시공 사례": SITE + "/#cases"}
     trail = [("하우스랩건설", SITE + "/")] + [(n, url if i == len(names) - 1 else hubs.get(n)) for i, n in enumerate(names)]
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         dict({"@type": "ListItem", "position": i + 1, "name": n}, **({"item": u} if u else {})) for i, (n, u) in enumerate(trail)]}
@@ -368,12 +375,14 @@ def shell(title, desc, url, crumb, h1, lead, items_html, body, og_img="", extra_
 </body></html>
 """
 
-def links_block(cur_cat=None, cur_area=None):
+def links_block(cur_cat=None, cur_area=None, cur_guide=None):
     cl = "".join(f'<a href="../service/{c["slug"]}.html"><b>{e(c["name"])}</b><span>{e(c["kw"])}</span></a>' for c in CATS if c is not cur_cat)
     al = "".join(f'<a href="../area/{a["slug"]}.html"><b>{e(a["name"])} 집수리</b><span>{e(a["full"].split(" (")[0])}</span></a>' for a in CORE if a is not cur_area)
     xl = "".join(f'<a href="../area/{a["slug"]}.html">{e(a["name"])}</a>' for a in EXTRA if a is not cur_area)
+    gl = "".join(f'<a href="../guide/{g["slug"]}.html"><b>{e(g["h1"])}</b><span>{e(g["kw"])}</span></a>' for g in GUIDES if g is not cur_guide)
     return f"""<section class="others"><div class="wrap">
 <h2>시공 분야</h2><p class="sub">사진 상담 · 무료 견적 · 직접 시공</p><div class="olinks">{cl}</div>
+<h2 style="margin-top:40px">집수리 안내</h2><p class="sub">실제 현장에서 정리한 작업 안내입니다</p><div class="olinks">{gl}</div>
 <h2 style="margin-top:40px">출장 지역</h2><p class="sub">정기적으로 방문하는 지역입니다</p><div class="olinks">{al}</div>
 <h3 class="xh">그 밖의 출장 지역</h3><p class="sub">서울·경기·인천 어디든 일정과 작업 내용에 맞춰 방문합니다</p><div class="xlinks">{xl}</div>
 <p class="home"><a href="../">하우스랩건설 홈으로 →</a></p>
@@ -489,6 +498,66 @@ def work_page(p, same):
         art["contentLocation"] = {"@type": "Place", "name": region}
     return shell(title, desc, url, f"<a href=\"../#cases\">시공 사례</a> › {e(head)}", e(head), lead, "", body, a or b, extra_ld=(art,), sms_ctx=head)
 
+GUIDE_DATE = "2026-12-21"  # 안내 글을 처음 쓴 날 (내용을 고치면 guides.py의 "updated"에 날짜를 적기)
+
+def gblock(x):
+    if isinstance(x, tuple):
+        tag, items = x
+        return f"<{tag}>" + "".join(f"<li>{e(i)}</li>" for i in items) + f"</{tag}>"
+    return f"<p>{e(x)}</p>"
+
+def guide_page(g, by_id):
+    url = f"{SITE}/guide/{g['slug']}.html"
+    cat = next(c for c in CATS if c["slug"] == g["cat"])
+    cases = [by_id[i] for i in g["cases"] if i in by_id and by_id[i].get("images")]
+    toc = "".join(f'<li><a href="#s{i + 1}">{e(h)}</a></li>' for i, (h, _) in enumerate(g["sections"]))
+    secs = "".join(f'<h2 id="s{i + 1}">{e(h)}</h2>' + "".join(gblock(x) for x in body) for i, (h, body) in enumerate(g["sections"]))
+    secs += f'<h2>출장 지역과 견적</h2><p>{e(CORE_TXT)}{josa(CORE_TXT[-2:])} 정기적으로 방문하는 지역이고, 그 밖의 서울·경기·인천도 일정과 작업 내용을 확인한 뒤 출장합니다. {e(ASK_TXT)}</p>'
+    blog = "".join(f'<li><a href="https://blog.naver.com/psb-7/{e(i)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, i in g.get("blog", []))
+    rel = [x for x in GUIDES if x["slug"] in g.get("related", [])]
+    note = (f'<p class="gnote">더 보기: <a href="../service/{cat["slug"]}.html">{e(cat["name"])} 시공 분야</a>'
+            + "".join(f' · <a href="{x["slug"]}.html">{e(x["h1"])}</a>' for x in rel) + "</p>")
+    if blog:
+        note += f'<div class="gnote">블로그 정리 글<ul>{blog}</ul></div>'
+    keys = g.get("price") or []
+    rows = "".join(f'<li><span>{e(P[k][0])}{f"<small>{e(P[k][2])}</small>" if P[k][2] else ""}</span><b>{e(P[k][1])}</b></li>' for k in keys)
+    price = (f'<section class="price"><div class="wrap"><h2>참고 가격</h2><p class="sub">자주 맡기시는 작업의 기준 가격입니다.</p><ul class="plist" style="margin:16px auto 0">{rows}</ul>'
+             f'<p class="pnote" style="text-align:center">현장 상황, 작업 범위, 자재·제품에 따라 금액은 달라질 수 있습니다. <a href="../#price">전체 가격표 보기 →</a></p></div></section>') if rows else ""
+    body = f"""<section><div class="wrap">
+<nav class="gtoc"><b>이 글의 순서</b><ol>{toc}</ol></nav>
+<article class="guide">{secs}</article>
+{note}
+</div></section>
+{f'<section style="background:var(--alt)"><div class="wrap"><h2>이 글에 나온 실제 현장</h2><p class="sub">하우스랩건설이 직접 작업하고 사진으로 기록한 현장입니다.</p><div class="cases">{"".join(card(p) for p in cases)}</div></div></section>' if cases else ''}
+{price}
+{faq_block(g["faq"], g["h1"] + " 자주 묻는 질문")}
+{links_block(cur_cat=cat, cur_guide=g)}"""
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "url": url, "inLanguage": "ko",
+           "description": g["desc"], "datePublished": GUIDE_DATE, "dateModified": g.get("updated", GUIDE_DATE),
+           "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"},
+           "about": {"@type": "Service", "name": g["h1"], "serviceType": cat["name"], "provider": {"@id": SITE + "/#business"}},
+           "mentions": [{"@type": "CreativeWork", "url": f"{SITE}/work/{p['id']}.html", "name": head_of(p)} for p in cases]}
+    if cases:
+        art["image"] = [f"{SITE}/{cases[0].get('after') or cases[0]['images'][0]}"]
+    og = (cases[0].get("after") or cases[0]["images"][0]) if cases else ""
+    return shell(f"{g['title']} | 하우스랩건설", g["desc"], url, f"<a href=\"./\">집수리 안내</a> › {e(g['h1'])}",
+                 f"{e(g['h1'])}<br><span>{e(g['kw'])}</span>", e(g["lead"]), "", body, og, extra_ld=(art, faq_ld(g["faq"])), sms_ctx=g["h1"])
+
+def guide_index():
+    url = f"{SITE}/guide/"
+    cards = "".join(f'<a href="{g["slug"]}.html"><b>{e(g["h1"])}</b><span>{e(g["kw"])}</span><span style="display:block;margin-top:8px;color:var(--ink);opacity:.8">{e(g["desc"])}</span></a>' for g in GUIDES)
+    body = f"""<section><div class="wrap">
+<h2>작업별 안내</h2><p class="sub">자주 문의하시는 작업을 실제 현장 사진과 함께 정리했습니다.</p>
+<div class="olinks">{cards}</div>
+</div></section>
+{links_block()}"""
+    lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guide/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(GUIDES)]}
+    return shell("집수리 안내 | 세탁기 위 건조기, 인덕션 교체, 싱크대 경첩, 상판 균열 - 하우스랩건설",
+                 "하우스랩건설이 실제 현장에서 정리한 집수리 안내. 세탁기 위 건조기 설치, 빌트인 가스레인지·인덕션 교체, 싱크대 문짝·경첩 수리, 인조대리석 상판 균열 보수, 냉장고장 상부장 철거.",
+                 url, "집수리 안내", "집수리 안내<br><span>실제 현장에서 정리했습니다</span>",
+                 "작업 전에 무엇을 확인하는지, 어떤 순서로 고치는지 하우스랩건설이 직접 작업한 현장을 바탕으로 정리했습니다.", "", body, extra_ld=(lst,), sms_ctx="집수리 안내")
+
 def llms_txt(works):
     """AI 검색이 업체 정보를 한 번에 읽는 요약 (https://llmstxt.org). 사실만: 가격은 P, 사례는 실제 블로그 글."""
     L = ["# 하우스랩건설", "",
@@ -503,6 +572,7 @@ def llms_txt(works):
     L += [f"- [{c['name']}]({SITE}/service/{c['slug']}.html): {c['desc']}" for c in CATS]
     L += ["", "## 참고 가격 (현장 상황, 작업 범위, 자재·제품에 따라 달라질 수 있음. 사진 견적 무료)"]
     L += [f"- {price_sentence(k)}." for k in P]
+    L += ["", "## 집수리 안내"] + [f"- [{g['title']}]({SITE}/guide/{g['slug']}.html): {g['desc']}" for g in GUIDES]
     L += ["", "## 출장 지역",
           "- 정기 방문: " + ", ".join(f"[{a['full']}]({SITE}/area/{a['slug']}.html)" for a in CORE),
           "- 일정 맞춰 출장: " + ", ".join(a["name"] for a in EXTRA), "",
@@ -545,6 +615,12 @@ def main():
         if f.endswith(".html") and f not in keep:
             os.remove(os.path.join("work", f))
     print("work", len(works))
+    by_id = {p["id"]: p for p in posts}
+    os.makedirs("guide", exist_ok=True)
+    for g in GUIDES:
+        open(f"guide/{g['slug']}.html", "w", encoding="utf-8").write(guide_page(g, by_id))
+    open("guide/index.html", "w", encoding="utf-8").write(guide_index())
+    print("guide", len(GUIDES))
     # 날짜는 매일 바뀌는 오늘 날짜 대신, 그 페이지에 실린 가장 최근 시공 글 날짜를 쓴다
     today = time.strftime("%Y-%m-%d")
     def d(p): return p.get("date", "").replace(".", "-") or today
@@ -554,6 +630,8 @@ def main():
     core = [(a, newest([p for p in jobs if re.search(a["match"], p.get("area", ""))] or jobs)) for a in CORE]
     # 사이트맵: 추가 지역(검색 제외)은 넣지 않는다
     urls = [(f"{SITE}/", home_d)] + [(f"{SITE}/service/{c['slug']}.html", dt) for c, dt in svc] + [(f"{SITE}/area/{a['slug']}.html", dt) for a, dt in core]
+    def gdate(g): return g.get("updated", GUIDE_DATE)
+    urls += [(f"{SITE}/guide/", max(gdate(g) for g in GUIDES))] + [(f"{SITE}/guide/{g['slug']}.html", gdate(g)) for g in GUIDES]
     urls += [(f"{SITE}/work/{p['id']}.html", d(p)) for p in works]
     open("sitemap.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -564,6 +642,7 @@ def main():
     items = [("하우스랩건설 | 집수리 및 종합 인테리어", f"{SITE}/", "경기 광주·성남·하남·용인·수원 및 서울·경기 집수리. 싱크대·욕실·가구·가전 설치·철거 복원. 사진 무료 견적.", home_d)]
     items += [(f"{c['name']} {c['kw']} | 하우스랩건설", f"{SITE}/service/{c['slug']}.html", c["desc"], dt) for c, dt in svc]
     items += [(f"{a['name']} 집수리 | 하우스랩건설", f"{SITE}/area/{a['slug']}.html", f"{a['full']} 집수리 출장. 싱크대 수리, 욕실 보수, 가전 설치, 가구·문 수리, 철거 및 원상복구. 사진 무료 견적.", dt) for a, dt in core]
+    items += [(f"{g['title']} | 하우스랩건설", f"{SITE}/guide/{g['slug']}.html", g["desc"], gdate(g)) for g in GUIDES]
     items.sort(key=lambda x: x[3], reverse=True)
     open("rss.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'

@@ -10,6 +10,7 @@ HOST = "psb-7.com"
 LIMIT = 50
 FIXED = 14       # PRIORITY 앞부분 (홈·서비스·정기 출장 지역)은 매일
 NEW_WORK = 10    # 최신 시공 사례는 매일
+NEW_GUIDE = 10   # 최신 집수리 안내 글도 매일
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 많이 검색될 만한 순서 (앞일수록 먼저 보냄)
@@ -19,6 +20,7 @@ PRIORITY = [
     # 정기 출장 지역
     "/area/songpa.html", "/area/gangdong.html", "/area/hanam.html", "/area/seongnam.html",
     "/area/yongin.html", "/area/suwon.html", "/area/gwangju.html",
+    # 집수리 안내 글 (guides.py) 은 sitemap에서 읽어 아래 FIXED_GUIDE로 매일 보냄
     # 인구·검색량 많은 지역
     "/area/gangnam.html", "/area/seocho.html", "/area/incheon.html", "/area/goyang.html",
     "/area/hwaseong.html", "/area/bucheon.html", "/area/namyangju.html", "/area/ansan.html",
@@ -47,8 +49,11 @@ def urls():
     ordered = [paths.pop(p) for p in PRIORITY if p in paths]
     works = sorted((u for p, u in paths.items() if p.startswith("/work/")), key=lambda u: date[u], reverse=True)
     rest = [u for p, u in paths.items() if not p.startswith("/work/")]  # 새로 생긴 다른 페이지
-    fixed = ordered[:FIXED] + works[:NEW_WORK]
-    pool = rest + ordered[FIXED:] + works[NEW_WORK:]
+    guides = [u for u in rest if "/guide/" in u]
+    rest = [u for u in rest if u not in guides]
+    guides.sort(key=lambda u: date[u], reverse=True)
+    fixed = ordered[:FIXED] + guides[:NEW_GUIDE] + works[:NEW_WORK]
+    pool = guides[NEW_GUIDE:] + rest + ordered[FIXED:] + works[NEW_WORK:]
     room = max(0, LIMIT - len(fixed))
     if len(pool) > room:
         start = (datetime.date.today().toordinal() * room) % len(pool)
