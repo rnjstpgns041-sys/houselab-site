@@ -379,7 +379,11 @@ def links_block(cur_cat=None, cur_area=None, cur_guide=None):
     cl = "".join(f'<a href="../service/{c["slug"]}.html"><b>{e(c["name"])}</b><span>{e(c["kw"])}</span></a>' for c in CATS if c is not cur_cat)
     al = "".join(f'<a href="../area/{a["slug"]}.html"><b>{e(a["name"])} 집수리</b><span>{e(a["full"].split(" (")[0])}</span></a>' for a in CORE if a is not cur_area)
     xl = "".join(f'<a href="../area/{a["slug"]}.html">{e(a["name"])}</a>' for a in EXTRA if a is not cur_area)
-    gl = "".join(f'<a href="../guide/{g["slug"]}.html"><b>{e(g["h1"])}</b><span>{e(g["kw"])}</span></a>' for g in GUIDES if g is not cur_guide)
+    # 안내 글은 많아지므로 같은 분야 글 최근 6개만 (분야가 없으면 전체 최근 6개)
+    pool = [g for g in GUIDES if g is not cur_guide and (not cur_cat or g["cat"] == cur_cat["slug"])] or [g for g in GUIDES if g is not cur_guide]
+    pool = sorted(pool, key=lambda g: g.get("updated", "2026-12-21"), reverse=True)[:6]
+    gl = "".join(f'<a href="../guide/{g["slug"]}.html"><b>{e(g["h1"])}</b><span>{e(g["kw"])}</span></a>' for g in pool)
+    gl += '<a href="../guide/"><b>집수리 안내 전체 보기</b><span>분야별 안내 글 모음</span></a>'
     return f"""<section class="others"><div class="wrap">
 <h2>시공 분야</h2><p class="sub">사진 상담 · 무료 견적 · 직접 시공</p><div class="olinks">{cl}</div>
 <h2 style="margin-top:40px">집수리 안내</h2><p class="sub">실제 현장에서 정리한 작업 안내입니다</p><div class="olinks">{gl}</div>
@@ -545,10 +549,15 @@ def guide_page(g, by_id):
 
 def guide_index():
     url = f"{SITE}/guide/"
-    cards = "".join(f'<a href="{g["slug"]}.html"><b>{e(g["h1"])}</b><span>{e(g["kw"])}</span><span style="display:block;margin-top:8px;color:var(--ink);opacity:.8">{e(g["desc"])}</span></a>' for g in GUIDES)
+    def card_of(g):
+        return f'<a href="{g["slug"]}.html"><b>{e(g["h1"])}</b><span>{e(g["kw"])}</span></a>'
+    groups = ""
+    for c in CATS:  # 분야별로 묶고, 분야 안에서는 최근 글부터
+        gs = sorted([g for g in GUIDES if g["cat"] == c["slug"]], key=lambda g: g.get("updated", GUIDE_DATE), reverse=True)
+        if gs:
+            groups += f'<h2 id="{c["slug"]}" style="margin-top:40px">{e(c["name"])}</h2><p class="sub">{len(gs)}개 안내 · <a href="../service/{c["slug"]}.html">{e(c["name"])} 시공 사례</a></p><div class="olinks">{"".join(card_of(g) for g in gs)}</div>'
     body = f"""<section><div class="wrap">
-<h2>작업별 안내</h2><p class="sub">자주 문의하시는 작업을 실제 현장 사진과 함께 정리했습니다.</p>
-<div class="olinks">{cards}</div>
+{groups}
 </div></section>
 {links_block()}"""
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
@@ -556,7 +565,7 @@ def guide_index():
     return shell("집수리 안내 | 세탁기 위 건조기, 인덕션 교체, 싱크대 경첩, 상판 균열 - 하우스랩건설",
                  "하우스랩건설이 실제 현장에서 정리한 집수리 안내. 세탁기 위 건조기 설치, 빌트인 가스레인지·인덕션 교체, 싱크대 문짝·경첩 수리, 인조대리석 상판 균열 보수, 냉장고장 상부장 철거.",
                  url, "집수리 안내", "집수리 안내<br><span>실제 현장에서 정리했습니다</span>",
-                 "작업 전에 무엇을 확인하는지, 어떤 순서로 고치는지 하우스랩건설이 직접 작업한 현장을 바탕으로 정리했습니다.", "", body, extra_ld=(lst,), sms_ctx="집수리 안내")
+                 "고장 원인, 고칠지 바꿀지 판단하는 기준, 작업 순서와 주의할 점을 작업별로 정리했습니다. 하우스랩건설이 직접 작업한 현장이 있는 글에는 사진도 함께 실었습니다.", "", body, extra_ld=(lst,), sms_ctx="집수리 안내")
 
 def llms_txt(works):
     """AI 검색이 업체 정보를 한 번에 읽는 요약 (https://llmstxt.org). 사실만: 가격은 P, 사례는 실제 블로그 글."""
