@@ -537,7 +537,7 @@ def guide_page(g, by_id):
 {faq_block(g["faq"], g["h1"] + " 자주 묻는 질문")}
 {links_block(cur_cat=cat, cur_guide=g)}"""
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "url": url, "inLanguage": "ko",
-           "description": g["desc"], "datePublished": GUIDE_DATE, "dateModified": g.get("updated", GUIDE_DATE),
+           "description": g["desc"], "datePublished": g.get("published", g.get("updated", GUIDE_DATE)), "dateModified": g.get("updated", GUIDE_DATE),
            "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"},
            "about": {"@type": "Service", "name": g["h1"], "serviceType": cat["name"], "provider": {"@id": SITE + "/#business"}},
            "mentions": [{"@type": "CreativeWork", "url": f"{SITE}/work/{p['id']}.html", "name": head_of(p)} for p in cases]}

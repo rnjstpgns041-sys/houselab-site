@@ -32,21 +32,21 @@ done bathroom|세면대 팝업 배수구 교체
 done bathroom|세면대 수전 교체 순서
 done bathroom|세면대 상판 균열 보수, 천연 대리석일 때
 done bathroom|욕조 재코팅으로 될 때와 교체해야 할 때
-bathroom|세면대 코팅 변색·균열 복원
-bathroom|들뜬 욕실 벽타일 재부착
-bathroom|깨진 욕실 바닥 타일 부분 교체
-bathroom|아트월 타일 부분 교체할 때 같은 타일 구하기
-bathroom|욕실 실리콘 재시공 순서와 굳는 시간
-bathroom|욕실 줄눈 들뜸과 부분 보수
-bathroom|욕실 환풍기 교체: 규격과 덮개 모양
-bathroom|욕실 환풍기 소음과 역류 냄새
-bathroom|욕실 안전손잡이 설치 위치와 벽 확인
-bathroom|샤워 수전·샤워기 걸이 교체
-bathroom|욕실 수건장·거울 다시 다는 법
-appliance|인덕션 설치 전 전기 용량과 전용 콘센트 확인
-appliance|인덕션 상판 타공이 클 때 프레임으로 맞추기
-appliance|인덕션 깊이가 하부장보다 깊을 때
-appliance|하이라이트에서 인덕션으로 바꿀 때 확인할 것
+done bathroom|세면대 코팅 변색·균열 복원
+done bathroom|들뜬 욕실 벽타일 재부착
+done bathroom|깨진 욕실 바닥 타일 부분 교체
+done bathroom|아트월 타일 부분 교체할 때 같은 타일 구하기
+done bathroom|욕실 실리콘 재시공 순서와 굳는 시간
+done bathroom|욕실 줄눈 들뜸과 부분 보수
+done bathroom|욕실 환풍기 교체: 규격과 덮개 모양
+done bathroom|욕실 환풍기 소음과 역류 냄새
+done bathroom|욕실 안전손잡이 설치 위치와 벽 확인
+done bathroom|샤워 수전·샤워기 걸이 교체
+done bathroom|욕실 수건장·거울 다시 다는 법
+done appliance|인덕션 설치 전 전기 용량과 전용 콘센트 확인
+done appliance|인덕션 상판 타공이 클 때 프레임으로 맞추기
+done appliance|인덕션 깊이가 하부장보다 깊을 때
+done appliance|하이라이트에서 인덕션으로 바꿀 때 확인할 것
 appliance|가스레인지 매립 자리 보강 설치
 appliance|가스레인지 교체 후 상판 틈 마감
 appliance|가스 겸용 쿡탑 설치 전 확인할 것
