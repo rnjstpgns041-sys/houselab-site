@@ -47,21 +47,21 @@ done appliance|인덕션 설치 전 전기 용량과 전용 콘센트 확인
 done appliance|인덕션 상판 타공이 클 때 프레임으로 맞추기
 done appliance|인덕션 깊이가 하부장보다 깊을 때
 done appliance|하이라이트에서 인덕션으로 바꿀 때 확인할 것
-appliance|가스레인지 매립 자리 보강 설치
-appliance|가스레인지 교체 후 상판 틈 마감
-appliance|가스 겸용 쿡탑 설치 전 확인할 것
-appliance|식기세척기 빌트인 설치 순서
-appliance|식기세척기 문이 서랍·손잡이에 걸릴 때
-appliance|식기세척기 넣을 하부장 비우기와 걸레받이 가공
-appliance|식기세척기 교체할 때 기존 배수·급수 재사용
-appliance|세탁기·건조기 위치 이동할 때 배수 확인
-appliance|턱 있는 세탁실에 건조기 렉 설치
-appliance|보일러실 세탁기 위 건조기 선반
-appliance|빌트인 콤보(세탁건조기) 설치 공간
-appliance|건조기 배수 호스 연결 방법
-appliance|TV 이동식 거치대 설치와 무게
-appliance|벽걸이 TV 설치 전 벽 재질 확인
-repair|싱크대 경첩 종류와 교체할 경첩 고르는 법
+done appliance|가스레인지 매립 자리 보강 설치
+done appliance|가스레인지 교체 후 상판 틈 마감
+done appliance|가스 겸용 쿡탑 설치 전 확인할 것
+done appliance|식기세척기 빌트인 설치 순서
+done appliance|식기세척기 문이 서랍·손잡이에 걸릴 때
+done appliance|식기세척기 넣을 하부장 비우기와 걸레받이 가공
+done appliance|식기세척기 교체할 때 기존 배수·급수 재사용
+done appliance|세탁기·건조기 위치 이동할 때 배수 확인
+done appliance|턱 있는 세탁실에 건조기 렉 설치
+done appliance|보일러실 세탁기 위 건조기 선반
+done appliance|빌트인 콤보(세탁건조기) 설치 공간
+done appliance|건조기 배수 호스 연결 방법
+done appliance|TV 이동식 거치대 설치와 무게
+done appliance|벽걸이 TV 설치 전 벽 재질 확인
+done repair|싱크대 경첩 종류와 교체할 경첩 고르는 법
 repair|문짝이 처질 때 경첩 조절 순서
 repair|경첩 나사 구멍이 헐거워졌을 때 복원
 repair|붙박이장 문 처짐과 경첩 조절
