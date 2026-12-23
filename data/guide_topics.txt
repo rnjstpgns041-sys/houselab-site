@@ -77,21 +77,21 @@ done repair|방문 문짝 교체 시 문틀 재사용
 done repair|문틀 들뜸·벌어짐 보수
 done repair|현관 도어 클로저 속도 조절
 done repair|도어락 교체 전 문 두께·타공 확인
-repair|베란다 수납장 제작 전 확인할 것
-repair|신발장 문짝 경첩 교체
-removal|아트월 TV 철거 후 구멍 복원
-removal|무타공 벽걸이 TV 철거와 원상복구
-removal|앙카볼트 제거 후 벽면 복원
-removal|이사 전 원상복구 체크리스트
-removal|빌트인 냉장고 철거 순서
-removal|빌트인 냉장고 철거 후 빈 공간 마감
-removal|세탁실 상부장 철거
-removal|벽걸이 미니 세탁기 철거
-removal|오래된 수전 철거와 배관 마감
-removal|붙박이 선반·커튼박스 철거 후 정리
-removal|벽 선반 철거 후 석고보드 구멍 메우기
-etc|거실 콘센트 재설치와 배선 정리
-etc|주방·세탁실 콘센트 추가 전 확인할 것
+done repair|베란다 수납장 제작 전 확인할 것
+done repair|신발장 문짝 경첩 교체
+done removal|아트월 TV 철거 후 구멍 복원
+done removal|무타공 벽걸이 TV 철거와 원상복구
+done removal|앙카볼트 제거 후 벽면 복원
+done removal|이사 전 원상복구 체크리스트
+done removal|빌트인 냉장고 철거 순서
+done removal|빌트인 냉장고 철거 후 빈 공간 마감
+done removal|세탁실 상부장 철거
+done removal|벽걸이 미니 세탁기 철거
+done removal|오래된 수전 철거와 배관 마감
+done removal|붙박이 선반·커튼박스 철거 후 정리
+done removal|벽 선반 철거 후 석고보드 구멍 메우기
+done etc|거실 콘센트 재설치와 배선 정리
+done etc|주방·세탁실 콘센트 추가 전 확인할 것
 etc|욕실·베란다 방수 콘센트 교체
 etc|스위치·콘센트 교체 순서와 차단기
 etc|LED 방등 교체 시 크기 맞추기
@@ -108,3 +108,25 @@ etc|집안 우풍 줄이는 작은 보수
 etc|입주 전 기본 마감 점검 순서
 etc|깨진 콘크리트·시멘트 부분 보수
 etc|가벽·파티션으로 거실 나누기 전 확인할 것
+kitchen|주방 후드 교체 전 덕트와 상부장 크기 확인
+kitchen|주방 후드 흡입력이 약할 때 점검 순서
+kitchen|김치냉장고장 문짝 제작과 높이 맞추기
+kitchen|싱크대 상판 타공 위치 바꾸기: 수전·싱크볼·쿡탑
+bathroom|샤워부스 틈새 물샘과 방수 프로파일 교체
+bathroom|샤워부스 철거 후 바닥·벽 타일 정리
+bathroom|욕실 바닥 배수구(육가) 교체 시기
+bathroom|세면대 위 젠다이 선반 설치 전 확인할 것
+bathroom|욕실 문 하부 썩음·부풂 보수
+repair|붙박이장 내부 선반 추가와 구조 바꾸기
+repair|파손된 붙박이장 문 부분 제작
+repair|슬라이딩 중문이 안 닫힐 때 레일 점검
+repair|자동 중문 벨트·레일 고장 증상
+repair|찌그러진 현관 철문 복원과 도색
+repair|문틀 걸쇠 자리 파손 부분 보수
+removal|욕실 유리선반·수건걸이 철거 후 타일 구멍 정리
+removal|빌트인 식기세척기 철거 후 수납공간 되돌리기
+removal|하이라이트 철거 후 가스레인지로 원상복구
+etc|걸레받이 몰딩 파손·까짐 부분 보수
+etc|현관 바닥 타일 줄눈 재시공
+etc|현관 대리석 바닥 균열 보수
+etc|에어컨 배관 구멍 뚫기 전 벽 확인
