@@ -62,21 +62,21 @@ done appliance|건조기 배수 호스 연결 방법
 done appliance|TV 이동식 거치대 설치와 무게
 done appliance|벽걸이 TV 설치 전 벽 재질 확인
 done repair|싱크대 경첩 종류와 교체할 경첩 고르는 법
-repair|문짝이 처질 때 경첩 조절 순서
-repair|경첩 나사 구멍이 헐거워졌을 때 복원
-repair|붙박이장 문 처짐과 경첩 조절
-repair|붙박이장 슬라이딩 도어 롤러 교체
-repair|슬라이딩 도어가 레일에서 빠질 때
-repair|서랍 레일 교체: 볼레일·언더레일 차이
-repair|서랍이 끝까지 안 닫힐 때 점검
-repair|방문 손잡이 교체와 문 두께 확인
-repair|방문이 닫히지 않을 때 걸쇠·스트라이크 조정
-repair|방문 문짝 찍힘 퍼티 복원과 필름 마감
-repair|여닫이문 열리는 방향 바꾸기
-repair|방문 문짝 교체 시 문틀 재사용
-repair|문틀 들뜸·벌어짐 보수
-repair|현관 도어 클로저 속도 조절
-repair|도어락 교체 전 문 두께·타공 확인
+done repair|문짝이 처질 때 경첩 조절 순서
+done repair|경첩 나사 구멍이 헐거워졌을 때 복원
+done repair|붙박이장 문 처짐과 경첩 조절
+done repair|붙박이장 슬라이딩 도어 롤러 교체
+done repair|슬라이딩 도어가 레일에서 빠질 때
+done repair|서랍 레일 교체: 볼레일·언더레일 차이
+done repair|서랍이 끝까지 안 닫힐 때 점검
+done repair|방문 손잡이 교체와 문 두께 확인
+done repair|방문이 닫히지 않을 때 걸쇠·스트라이크 조정
+done repair|방문 문짝 찍힘 퍼티 복원과 필름 마감
+done repair|여닫이문 열리는 방향 바꾸기
+done repair|방문 문짝 교체 시 문틀 재사용
+done repair|문틀 들뜸·벌어짐 보수
+done repair|현관 도어 클로저 속도 조절
+done repair|도어락 교체 전 문 두께·타공 확인
 repair|베란다 수납장 제작 전 확인할 것
 repair|신발장 문짝 경첩 교체
 removal|아트월 TV 철거 후 구멍 복원
