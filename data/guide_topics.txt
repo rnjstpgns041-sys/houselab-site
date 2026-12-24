@@ -107,21 +107,21 @@ done etc|창틀 실리콘 교체 시기
 done etc|집안 우풍 줄이는 작은 보수
 done etc|입주 전 기본 마감 점검 순서
 done etc|깨진 콘크리트·시멘트 부분 보수
-etc|가벽·파티션으로 거실 나누기 전 확인할 것
-kitchen|주방 후드 교체 전 덕트와 상부장 크기 확인
-kitchen|주방 후드 흡입력이 약할 때 점검 순서
-kitchen|김치냉장고장 문짝 제작과 높이 맞추기
-kitchen|싱크대 상판 타공 위치 바꾸기: 수전·싱크볼·쿡탑
-bathroom|샤워부스 틈새 물샘과 방수 프로파일 교체
-bathroom|샤워부스 철거 후 바닥·벽 타일 정리
-bathroom|욕실 바닥 배수구(육가) 교체 시기
-bathroom|세면대 위 젠다이 선반 설치 전 확인할 것
-bathroom|욕실 문 하부 썩음·부풂 보수
-repair|붙박이장 내부 선반 추가와 구조 바꾸기
-repair|파손된 붙박이장 문 부분 제작
-repair|슬라이딩 중문이 안 닫힐 때 레일 점검
-repair|자동 중문 벨트·레일 고장 증상
-repair|찌그러진 현관 철문 복원과 도색
+done etc|가벽·파티션으로 거실 나누기 전 확인할 것
+done kitchen|주방 후드 교체 전 덕트와 상부장 크기 확인
+done kitchen|주방 후드 흡입력이 약할 때 점검 순서
+done kitchen|김치냉장고장 문짝 제작과 높이 맞추기
+done kitchen|싱크대 상판 타공 위치 바꾸기: 수전·싱크볼·쿡탑
+done bathroom|샤워부스 틈새 물샘과 방수 프로파일 교체
+done bathroom|샤워부스 철거 후 바닥·벽 타일 정리
+done bathroom|욕실 바닥 배수구(육가) 교체 시기
+done bathroom|세면대 위 젠다이 선반 설치 전 확인할 것
+done bathroom|욕실 문 하부 썩음·부풂 보수
+done repair|붙박이장 내부 선반 추가와 구조 바꾸기
+done repair|파손된 붙박이장 문 부분 제작
+done repair|슬라이딩 중문이 안 닫힐 때 레일 점검
+done repair|자동 중문 벨트·레일 고장 증상
+done repair|찌그러진 현관 철문 복원과 도색
 repair|문틀 걸쇠 자리 파손 부분 보수
 removal|욕실 유리선반·수건걸이 철거 후 타일 구멍 정리
 removal|빌트인 식기세척기 철거 후 수납공간 되돌리기
@@ -142,3 +142,15 @@ etc|마루 부분 도색으로 색 맞추기
 etc|계단 바닥재 모서리 들뜸과 미끄럼 정리
 bathroom|화장실 문틀 아래 물 번짐과 방수 실리콘
 appliance|콘크리트 벽 타공으로 세탁기 급배수 연결하기
+kitchen|정수기 설치 전 싱크대 타공과 호스·전원선 정리
+removal|정수기 철거 후 급수 호스 구멍과 상판 자국 복원
+removal|현관·욕실 벽걸이 연수기 철거 후 정리할 것
+kitchen|주방 대리석 상판 교체와 이음 부분 마감
+kitchen|주방 벽 타일 하단 줄눈 부분 재시공
+bathroom|화장실 세면대 교체 전 벽 배관과 고정 확인
+bathroom|욕실 거울장 문 흔들림과 롤러 교체
+bathroom|화장대 상판 교체 전 확인할 것
+repair|문틀 필름(시트지) 시공으로 새것처럼 바꾸기
+repair|방문·선반 문 도어 스토퍼 고르기와 설치
+etc|에어컨 배관 테이프 교체와 배관 구멍 마감
+etc|벽 타공 없이 액자·사진 거는 레일 설치
