@@ -528,6 +528,7 @@ def guide_page(g, by_id):
     price = (f'<section class="price"><div class="wrap"><h2>참고 가격</h2><p class="sub">자주 맡기시는 작업의 기준 가격입니다.</p><ul class="plist" style="margin:16px auto 0">{rows}</ul>'
              f'<p class="pnote" style="text-align:center">현장 상황, 작업 범위, 자재·제품에 따라 금액은 달라질 수 있습니다. <a href="../#price">전체 가격표 보기 →</a></p></div></section>') if rows else ""
     body = f"""<section><div class="wrap">
+<p class="gby" style="margin:0 0 18px;font-size:14px;opacity:.75">{"글·사진" if cases else "글"} 하우스랩건설 · {e(g.get("updated", GUIDE_DATE).replace("-", "."))} 수정{f" · 직접 작업한 현장 {len(cases)}곳 기준" if cases else ""}</p>
 <nav class="gtoc"><b>이 글의 순서</b><ol>{toc}</ol></nav>
 <article class="guide">{secs}</article>
 {note}
