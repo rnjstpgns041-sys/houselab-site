@@ -244,3 +244,18 @@ etc|주차 진입로 노면 페인트 재도색
 removal|드레스룸 시스템 행거 철거 후 벽 구멍 복원
 kitchen|냉장고장에 맞지 않는 문짝 절단 리폼
 appliance|전기오븐은 두고 가스레인지만 인덕션으로 바꾸기
+done bathroom|욕조·세면대 코팅 비용과 금액이 달라지는 조건
+done kitchen|인조대리석 상판 연마 비용 범위가 넓은 이유
+done kitchen|상판·대리석 크랙 복원 비용 가늠하기
+done bathroom|깨진 타일 보수 비용, 장수로 계산하기
+done bathroom|욕실 안전손잡이 설치 비용과 개수 정하기
+done appliance|빌트인 식기세척기 설치 비용에 들어가는 작업
+done kitchen|싱크대 하부장 한 칸 제작 비용
+done removal|세탁실 상부장 철거 비용과 철거 뒤 남는 일
+done repair|문짝 필름 보수 비용, 교체와 비교
+done etc|집수리 사진 견적 받는 법
+done etc|집안 실리콘 교체 시기와 우선순위
+done kitchen|싱크대 교체 시기와 부분 수리 판단
+done bathroom|욕실 리모델링 대신 부분 수리로 되는 경우
+done etc|도배·마루 1평 기준 비용과 면적 계산
+done etc|셀프 집수리와 기사에게 맡길 일 구분
