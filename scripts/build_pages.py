@@ -528,7 +528,8 @@ def guide_page(g, by_id):
     price = (f'<section class="price"><div class="wrap"><h2>참고 가격</h2><p class="sub">자주 맡기시는 작업의 기준 가격입니다.</p><ul class="plist" style="margin:16px auto 0">{rows}</ul>'
              f'<p class="pnote" style="text-align:center">현장 상황, 작업 범위, 자재·제품에 따라 금액은 달라질 수 있습니다. <a href="../#price">전체 가격표 보기 →</a></p></div></section>') if rows else ""
     body = f"""<section><div class="wrap">
-<p class="gby" style="margin:0 0 18px;font-size:14px;opacity:.75">{"글·사진" if cases else "글"} 하우스랩건설 · {e(g.get("updated", GUIDE_DATE).replace("-", "."))} 수정{f" · 직접 작업한 현장 {len(cases)}곳 기준" if cases else ""}</p>
+<p class="gby" style="margin:0 0 18px;font-size:14px;opacity:.75">{"글·사진" if cases else "글"} 하우스랩건설 · {e(g.get("updated", GUIDE_DATE).replace("-", "."))} 수정{f" · 직접 작업한 현장 {len(cases)}곳 기준" if cases else ""} · <a href="standards.html">글 작성 기준</a></p>
+<div class="gsum" style="border:1px solid rgba(200,169,106,.45);border-radius:14px;padding:16px 18px;margin:0 0 22px;background:rgba(200,169,106,.07)"><b style="display:block;font-size:14px;color:var(--gold);margin-bottom:6px">먼저 결론</b><p style="margin:0 0 4px;font-weight:700">{e(g["faq"][0][0])}</p><p style="margin:0;line-height:1.75">{e(g["faq"][0][1])}</p></div>
 <nav class="gtoc"><b>이 글의 순서</b><ol>{toc}</ol></nav>
 <article class="guide">{secs}</article>
 {note}
@@ -539,7 +540,7 @@ def guide_page(g, by_id):
 {links_block(cur_cat=cat, cur_guide=g)}"""
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "url": url, "inLanguage": "ko",
            "description": g["desc"], "datePublished": g.get("published", g.get("updated", GUIDE_DATE)), "dateModified": g.get("updated", GUIDE_DATE),
-           "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"},
+           "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}, "publishingPrinciples": SITE + "/guide/standards.html",
            "about": {"@type": "Service", "name": g["h1"], "serviceType": cat["name"], "provider": {"@id": SITE + "/#business"}},
            "mentions": [{"@type": "CreativeWork", "url": f"{SITE}/work/{p['id']}.html", "name": head_of(p)} for p in cases]}
     if cases:
@@ -547,6 +548,33 @@ def guide_page(g, by_id):
     og = (cases[0].get("after") or cases[0]["images"][0]) if cases else ""
     return shell(f"{g['title']} | 하우스랩건설", g["desc"], url, f"<a href=\"./\">집수리 안내</a> › {e(g['h1'])}",
                  f"{e(g['h1'])}<br><span>{e(g['kw'])}</span>", e(g["lead"]), "", body, og, extra_ld=(art, faq_ld(g["faq"])), sms_ctx=g["h1"])
+
+STANDARDS = [
+    ("누가 쓰나요", ["하우스랩건설이 직접 씁니다. 하우스랩건설은 경기 광주·성남·하남·용인·수원과 서울 송파·강동을 정기적으로 방문하고, 그 밖의 서울·경기·인천에도 출장하는 집수리 업체입니다.",
+                    "글에 나오는 작업 순서와 확인할 점은 하우스랩건설이 현장에서 실제로 하는 방식 그대로 적습니다."]),
+    ("무엇을 근거로 쓰나요", ["직접 작업한 현장이 있는 글에는 그 현장의 지역, 상태, 작업 과정을 사진과 함께 싣습니다. 현장 사진과 기록은 하우스랩건설 작업 블로그(blog.naver.com/psb-7)에 올린 실제 글입니다.",
+                           "직접 작업한 현장이 아직 없는 주제는 일반적인 확인 방법과 작업 순서만 적고, 있지 않은 현장이나 후기를 지어내지 않습니다.",
+                           "후기는 실제 고객이 남긴 글만 그대로 옮깁니다."]),
+    ("가격은 어떻게 적나요", ["글에 나오는 금액은 하우스랩건설이 실제로 안내하는 기준 가격입니다. 다른 업체 가격이나 추정치는 쓰지 않습니다.",
+                           "현장 상황, 작업 범위, 자재·제품에 따라 금액은 달라질 수 있어, 정확한 금액은 사진을 보고 먼저 안내해 드립니다."]),
+    ("하지 않는 작업은 그렇게 적습니다", ["분전반·전기 배선 공사는 전기 작업 자격을 갖춘 기사의 영역으로 안내합니다.",
+                                   "가스 배관 이동·연장은 관할 도시가스에 먼저 확인하시도록 안내합니다.",
+                                   "하우스랩건설이 하지 않는 작업을 하는 것처럼 쓰지 않습니다."]),
+    ("고치고 다시 확인합니다", ["새 현장이 생기거나 내용이 바뀌면 글을 고치고, 글 위에 수정한 날짜를 적습니다.",
+                             "글에 틀린 내용이 있으면 010-5931-7025로 문자 주세요. 확인한 뒤 고치겠습니다."]),
+]
+
+def standards_page():
+    url = f"{SITE}/guide/standards.html"
+    secs = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(x)}</p>" for x in ps) for h, ps in STANDARDS)
+    body = f"""<section><div class="wrap"><article class="guide">{secs}</article>
+<p class="gnote"><a href="./">집수리 안내 전체 보기 →</a></p></div></section>
+{links_block()}"""
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "하우스랩건설 집수리 안내 글 작성 기준", "url": url, "inLanguage": "ko",
+          "about": {"@id": SITE + "/#business"}}
+    return shell("글 작성 기준 | 하우스랩건설 집수리 안내", "하우스랩건설 집수리 안내 글을 누가, 무엇을 근거로 쓰는지, 가격과 사례를 어떻게 적는지 정리했습니다.",
+                 url, "<a href=\"./\">집수리 안내</a> › 글 작성 기준", "글 작성 기준<br><span>집수리 안내는 이렇게 씁니다</span>",
+                 "하우스랩건설이 직접 작업한 현장과 실제 안내 가격을 근거로 씁니다.", "", body, extra_ld=(ld,), sms_ctx="집수리 안내")
 
 def guide_index():
     url = f"{SITE}/guide/"
@@ -630,6 +658,7 @@ def main():
     for g in GUIDES:
         open(f"guide/{g['slug']}.html", "w", encoding="utf-8").write(guide_page(g, by_id))
     open("guide/index.html", "w", encoding="utf-8").write(guide_index())
+    open("guide/standards.html", "w", encoding="utf-8").write(standards_page())
     print("guide", len(GUIDES))
     # 날짜는 매일 바뀌는 오늘 날짜 대신, 그 페이지에 실린 가장 최근 시공 글 날짜를 쓴다
     today = time.strftime("%Y-%m-%d")
@@ -641,7 +670,7 @@ def main():
     # 사이트맵: 추가 지역(검색 제외)은 넣지 않는다
     urls = [(f"{SITE}/", home_d)] + [(f"{SITE}/service/{c['slug']}.html", dt) for c, dt in svc] + [(f"{SITE}/area/{a['slug']}.html", dt) for a, dt in core]
     def gdate(g): return g.get("updated", GUIDE_DATE)
-    urls += [(f"{SITE}/guide/", max(gdate(g) for g in GUIDES))] + [(f"{SITE}/guide/{g['slug']}.html", gdate(g)) for g in GUIDES]
+    urls += [(f"{SITE}/guide/", max(gdate(g) for g in GUIDES))] + [(f"{SITE}/guide/standards.html", "2026-12-29")] + [(f"{SITE}/guide/{g['slug']}.html", gdate(g)) for g in GUIDES]
     urls += [(f"{SITE}/work/{p['id']}.html", d(p)) for p in works]
     open("sitemap.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

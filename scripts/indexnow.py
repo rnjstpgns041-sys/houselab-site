@@ -61,6 +61,14 @@ def urls():
     return fixed + pool
 
 
+def recent(days=7, cap=300):
+    """최근 days일 안에 바뀐 주소 (IndexNow는 바뀐 주소를 알리는 용도라 새 안내 글을 빠짐없이 보낸다)"""
+    xml = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    found = re.findall(r"<url>\s*<loc>\s*([^<\s]+)\s*</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?", xml)
+    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    return sorted((u for u, d in found if HOST in u and d and d >= since), key=lambda u: dict(found)[u], reverse=True)[:cap]
+
+
 def send(endpoint, body):
     req = urllib.request.Request(endpoint, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json; charset=utf-8"})
@@ -81,9 +89,12 @@ def main():
     for u in lst:
         print(" ", u)
     ok = False
-    for name, ep in [("네이버", "https://searchadvisor.naver.com/indexnow"),
-                     ("IndexNow(Bing 등)", "https://api.indexnow.org/indexnow")]:
-        code, text = send(ep, body)
+    # 빙(챗GPT·코파일럿 검색이 씀)에는 매일 목록 + 최근 7일 안에 새로 쓰거나 고친 주소를 모두 보낸다
+    wide = dict(body, urlList=lst + [u for u in recent() if u not in lst])
+    print(f"IndexNow(Bing 등)에는 {len(wide['urlList'])}개")
+    for name, ep, b in [("네이버", "https://searchadvisor.naver.com/indexnow", body),
+                        ("IndexNow(Bing 등)", "https://api.indexnow.org/indexnow", wide)]:
+        code, text = send(ep, b)
         print(f"{name}: {code} {text}")
         ok = ok or code in (200, 202)
     if not ok:
