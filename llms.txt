@@ -293,6 +293,21 @@
 - [냉장고를 다른 벽으로 옮기려 할 때, 혼자 끌기 전에 알아 둘 것](https://psb-7.com/guide/fridge-move-inside-home.html): 주방 배치를 바꾸거나 청소하려고 냉장고를 집 안에서 옮길 때 미리 비우기, 바닥 보호, 정수 배관과 전원, 옮길 자리 치수, 다시 켤 때 확인할 것, 견적 사진을 정리했습니다.
 - [흐려진 주차 진입로 노면 페인트, 다시 칠하기 전에 준비할 것](https://psb-7.com/guide/parking-driveway-line-repaint.html): 건물 주차장 진입로와 주차선, 바닥 표시가 바래고 벗겨졌을 때 다시 칠할 시기, 바닥 청소와 균열 정리, 날씨와 건조 시간, 차량 통제, 표시 기준 확인, 견적 사진을 정리했습니다.
 - [드레스룸 시스템 행거를 떼어 낸 뒤 남은 벽 구멍, 이렇게 메웁니다](https://psb-7.com/guide/dressroom-hanger-removal-wall-holes.html): 드레스룸 벽에 고정한 시스템 행거를 철거할 때 남는 앵커·나사 구멍과 벽지 찢김을 정리하는 법, 철거 순서, 벽 재질별 메우는 방법, 도배까지 할지 판단, 이사 전 원상복구, 견적 사진을 정리했습니다.
+- [새 냉장고와 냉장고장 문짝이 안 맞을 때, 문짝 절단 리폼으로 맞추기](https://psb-7.com/guide/fridge-cabinet-door-cut-reform.html): 냉장고를 바꾸거나 이사한 뒤 냉장고장 문짝이 냉장고 문에 걸리거나 높이가 맞지 않을 때, 문짝을 잘라 다시 다는 방법과 새로 만들어야 하는 경우, 작업 순서와 견적 사진을 정리했습니다.
+- [전기오븐은 그대로 두고 위 가스레인지만 인덕션으로 바꿀 때](https://psb-7.com/guide/keep-electric-oven-gas-to-induction.html): 빌트인 전기오븐은 계속 쓰고 위쪽 가스레인지만 인덕션으로 바꾸려 할 때 오븐과 인덕션 사이 높이와 열, 전기 용량, 상판 구멍, 가스 마감, 작업 순서와 견적 사진을 정리했습니다.
+- [회전 신발장 선반이 내려앉았을 때, 장은 두고 선반만 바꾸기](https://psb-7.com/guide/rotating-shoe-cabinet-shelf-replace.html): 회전 신발장 선반이 기울거나 내려앉아 돌아가지 않을 때 원인, 직접 확인하는 법, 선반만 바꿀지 장을 바꿀지 판단 기준, 교체 순서와 견적 사진을 정리했습니다.
+- [이사할 때 시스템 옷장 분해해서 새 집에 다시 조립하기](https://psb-7.com/guide/system-closet-move-disassemble-reassemble.html): 이사하면서 시스템 옷장이나 맞춤 행거를 가져가고 싶을 때 분해 전 확인할 것, 부품 정리법, 새 집 벽과 천장 확인, 재조립 순서, 기존 집 벽 구멍 정리와 견적 사진을 정리했습니다.
+- [빌트인 오븐 무게에 아래 서랍이 주저앉았을 때 보강하는 법](https://psb-7.com/guide/builtin-oven-drawer-sag-reinforce.html): 빌트인 오븐 아래 서랍이 처지거나 열리지 않을 때 원인, 오븐이 기울었는지 확인하는 법, 서랍 수리와 받침 보강 판단 기준, 작업 순서와 견적 사진을 정리했습니다.
+- [빌트인 오븐을 다른 장으로 옮겨 설치할 때 확인할 것](https://psb-7.com/guide/builtin-oven-move-other-cabinet.html): 식기세척기 자리를 만들거나 주방 동선을 바꾸려고 빌트인 오븐을 다른 장으로 옮길 때 새 자리 치수와 열 배출, 전원, 받침 구조, 비워진 자리 마감, 작업 순서와 견적 사진을 정리했습니다.
+- [엘리베이터 바닥에 논슬립 철판 깔기 전 확인할 것](https://psb-7.com/guide/elevator-floor-checker-plate-check.html): 건물 엘리베이터 바닥이 닳고 미끄러워 논슬립 철판을 깔려고 할 때 철판이 맞는 건물, 관리 업체와 미리 협의할 것, 문턱 높이와 끝 마감, 작업 순서와 견적 사진을 정리했습니다.
+- [썩은 나무 바닥을 걷어 내고 시멘트로 보강하는 순서](https://psb-7.com/guide/rotten-wood-floor-cement-reinforce.html): 오래된 집이나 상가의 나무 바닥이 썩어 꺼지거나 삐걱일 때 원인과 확인법, 부분 보수와 전체 철거 판단 기준, 시멘트 보강 후 마감재를 올리는 순서와 견적 사진을 정리했습니다.
+- [주방 벽면에 접착식 데코타일 붙이기 전 확인할 것](https://psb-7.com/guide/kitchen-wall-adhesive-decotile-check.html): 주방 벽 타일이 낡거나 벽지가 더러워져 접착식 데코타일로 덮으려 할 때 붙일 수 있는 벽과 피할 자리, 가스레인지 주변 주의, 시공 순서와 오래 쓰는 법, 견적 사진을 정리했습니다.
+- [거실 바닥에 비접착식 데코타일 깔기 전 확인할 것](https://psb-7.com/guide/living-room-loose-lay-decotile-check.html): 거실 바닥을 본드 없이 까는 비접착식 데코타일로 바꾸려 할 때 맞는 집과 아닌 집, 기존 바닥 상태 확인, 바닥 난방과 틈, 시공 순서, 생활하면서 주의할 점과 견적 사진을 정리했습니다.
+- [상부장 지지대가 부러져 내려앉았을 때, 긴급 철거 전에 할 일](https://psb-7.com/guide/upper-cabinet-bracket-broken-emergency-removal.html): 주방이나 세탁실 상부장이 한쪽으로 기울거나 벽에서 떨어져 내려앉았을 때 당장 할 일, 원인, 다시 달지 철거할지 판단 기준, 철거 순서와 벽 정리, 연락할 때 보낼 사진을 정리했습니다.
+- [거실 벽 타일이 들뜨거나 깨졌을 때, 복원할지 몇 장만 바꿀지](https://psb-7.com/guide/living-wall-tile-lift-restore-partial.html): 거실 아트월이나 벽면 타일이 들뜨고 금이 가거나 깨졌을 때 원인과 두드려 보는 확인법, 다시 붙일지 부분 교체할지 판단 기준, 작업 순서와 같은 타일 구하기, 견적 사진을 정리했습니다.
+- [주방 상부장 전체 말고 한 칸만 새것으로 바꾸기](https://psb-7.com/guide/upper-cabinet-single-unit-replace.html): 주방 상부장 중 한 칸만 부서지거나 습기로 상했을 때 그 칸만 새로 맞춰 바꾸는 방법, 옆 칸과 색·높이 맞추기, 교체 순서, 하지 않는 편이 나은 경우와 견적 사진을 정리했습니다.
+- [싱크대 서랍장이 망가졌을 때 맞춤 제작으로 교체하기](https://psb-7.com/guide/sink-drawer-cabinet-custom-replace.html): 싱크대 하부 서랍장 레일이 부러지고 서랍 바닥이 빠지거나 몸통이 상했을 때 수리와 맞춤 제작 교체를 가르는 기준, 서랍 단수 정하기, 교체 순서와 견적 사진을 정리했습니다.
+- [식기세척기·인덕션 철거하고 가스오븐레인지를 원래대로 다시 달기](https://psb-7.com/guide/dishwasher-induction-removal-gas-oven-restore.html): 이사 전 원상복구나 사용 습관 변화로 식기세척기와 인덕션을 빼고 원래 있던 가스오븐레인지를 다시 놓을 때 보관 부품 확인, 상판 구멍과 하부장, 가스 연결과 점검, 작업 순서와 견적 사진을 정리했습니다.
 
 ## 출장 지역
 - 정기 방문: [경기도 광주시](https://psb-7.com/area/gwangju.html), [경기도 성남시 (분당·판교·수정·중원)](https://psb-7.com/area/seongnam.html), [경기도 하남시 (미사·감일·위례)](https://psb-7.com/area/hanam.html), [경기도 용인시 (수지·기흥·처인)](https://psb-7.com/area/yongin.html), [경기도 수원시 (영통·광교·권선·팔달·장안)](https://psb-7.com/area/suwon.html), [서울특별시 송파구 (잠실·가락·문정·오금·방이)](https://psb-7.com/area/songpa.html), [서울특별시 강동구 (천호·명일·고덕·암사·성내·둔촌)](https://psb-7.com/area/gangdong.html)
