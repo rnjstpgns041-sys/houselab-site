@@ -1,10 +1,11 @@
 """매일 사이트 주소를 네이버(IndexNow)와 Bing 등에 색인 요청한다.
 
-sitemap.xml의 주소 중 최대 50개를 보낸다.
-- 매일 보냄: 홈, 서비스 6개, 정기 출장 지역 7개, 최신 시공 사례 10개
-- 나머지 칸: 남은 시공 사례와 지역 페이지를 날마다 돌아가며 채워 이틀이면 전부 한 번씩 보낸다
+네이버에는 sitemap.xml의 주소 중 최대 50개를 보낸다.
+- 1순위: 지난 30시간 안에 새로 생긴 페이지 전부 (안내 글·시공 사례, git 기록으로 찾음). 새 글이 빠지지 않게
+- 2순위: 홈, 서비스 6개, 정기 출장 지역 7개
+- 남은 칸: 나머지 페이지를 날마다 돌아가며 채운다
 """
-import datetime, glob, json, os, re, sys, urllib.request, urllib.error
+import datetime, glob, json, os, re, subprocess, sys, urllib.request, urllib.error
 
 HOST = "psb-7.com"
 LIMIT = 50
@@ -52,13 +53,34 @@ def urls():
     guides = [u for u in rest if "/guide/" in u]
     rest = [u for u in rest if u not in guides]
     guides.sort(key=lambda u: date[u], reverse=True)
-    fixed = ordered[:FIXED] + guides[:NEW_GUIDE] + works[:NEW_WORK]
-    pool = guides[NEW_GUIDE:] + rest + ordered[FIXED:] + works[NEW_WORK:]
+    new = [u for u in added() if u in date]
+    fixed = new + [u for u in ordered[:FIXED] if u not in new]
+    if not new:  # git 기록을 못 읽을 때는 예전 방식 (최신 안내·사례 10개씩)
+        fixed += guides[:NEW_GUIDE] + works[:NEW_WORK]
+    fixed = fixed[:LIMIT]
+    pool = [u for u in guides + rest + ordered[FIXED:] + works if u not in fixed]
     room = max(0, LIMIT - len(fixed))
     if len(pool) > room:
         start = (datetime.date.today().toordinal() * room) % len(pool)
         pool = (pool[start:] + pool[:start])[:room]
     return fixed + pool
+
+
+def added(hours=30):
+    """지난 hours시간 안에 새로 추가된 페이지 주소, 최신 순 (매일 한 번 돌고 실행 시각이 몇 시간 밀려도 겹치게 30시간)"""
+    try:
+        out = subprocess.run(["git", "log", f"--since={hours} hours ago", "--diff-filter=A", "--name-only",
+                              "--pretty=format:", "--", "guide/*.html", "work/*.html"],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception as e:
+        print("git 기록을 못 읽음:", e)
+        return []
+    seen = []
+    for f in out.split("\n"):
+        f = f.strip()
+        if f and not f.endswith("/index.html") and f not in seen:
+            seen.append(f)
+    return [f"https://{HOST}/{f}" for f in seen]
 
 
 def recent(days=7, cap=300):
@@ -85,7 +107,7 @@ def main():
     k = key()
     lst = urls()
     body = {"host": HOST, "key": k, "keyLocation": f"https://{HOST}/{k}.txt", "urlList": lst}
-    print(f"보낼 주소 {len(lst)}개")
+    print(f"보낼 주소 {len(lst)}개 (새 페이지 {len([u for u in added() if u in lst])}개 포함)")
     for u in lst:
         print(" ", u)
     ok = False
